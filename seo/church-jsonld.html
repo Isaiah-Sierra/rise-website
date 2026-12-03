@@ -1,0 +1,68 @@
+<!-- rise-church-jsonld: ops/website-strategy/squarespace/seo/church-jsonld.html. Install FIRST in Settings > Advanced > Code Injection > Header (site-wide), above the rise-site-header snippet. Facts from apps/rise-site/lib/site.ts; geo from the Squarespace location pin (mapLat/mapLng in page JSON). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Church", "Organization"],
+  "@id": "https://www.risechurchtx.com/#church",
+  "name": "RISE Church",
+  "alternateName": "Rise Church",
+  "slogan": "Reaching people. Building lives.",
+  "description": "RISE Church is a church family in Helotes, Texas, near San Antonio. Sunday services are at 8a, 9:30a & 11:15a at Pedrotti's Ranch, 13715 FM 1560 N, Helotes, TX 78023. RISE Kids (6 weeks old through 5th grade) runs during every service. RISE Youth (6th to 12th grade) meets Sunday nights, check-in 4:30p, service 5p-6:30p.",
+  "url": "https://www.risechurchtx.com/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://static1.squarespace.com/static/586c2259579fb3ccd8b5cd4a/t/6b06741ea039a80252b174aa/1795585054822/rise-logo.png",
+    "width": 586,
+    "height": 289
+  },
+  "image": "https://static1.squarespace.com/static/586c2259579fb3ccd8b5cd4a/t/6b067f96be1c495862ccb62f/1795587990534/rise-room-rise-stage.jpg",
+  "telephone": "+1-210-310-3057",
+  "email": "hello@risechurchtx.com",
+  "address": {
+    "@type": "PostalAddress",
+    "name": "Pedrotti's Ranch",
+    "streetAddress": "13715 FM 1560 N",
+    "addressLocality": "Helotes",
+    "addressRegion": "TX",
+    "postalCode": "78023",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 29.5776718,
+    "longitude": -98.6628051
+  },
+  "hasMap": "https://maps.google.com/?q=Rise+Church+13715+FM+1560+N+Helotes+TX+78023",
+  "publicAccess": true,
+  "isAccessibleForFree": true,
+  "areaServed": [
+    { "@type": "City", "name": "Helotes, Texas" },
+    { "@type": "City", "name": "San Antonio, Texas" }
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "church office",
+    "telephone": "+1-210-310-3057",
+    "email": "hello@risechurchtx.com",
+    "hoursAvailable": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday"],
+      "opens": "09:00",
+      "closes": "16:00"
+    }
+  },
+  "sameAs": [
+    "https://www.instagram.com/risechurchtx/",
+    "https://www.facebook.com/RiseChurchtx",
+    "https://www.youtube.com/channel/UCh9sBxjog6dj1irzGyGeqmQ",
+    "https://open.spotify.com/show/4j2Zf3oM8q5ZEysIm99ox2",
+    "https://podcasts.apple.com/us/podcast/rise-church-weekly-message/id1434616942"
+  ],
+  "subjectOf": {
+    "@type": "PodcastSeries",
+    "name": "RISE Church Weekly Message",
+    "url": "https://podcasts.apple.com/us/podcast/rise-church-weekly-message/id1434616942",
+    "sameAs": "https://open.spotify.com/show/4j2Zf3oM8q5ZEysIm99ox2"
+  }
+}
+</script>

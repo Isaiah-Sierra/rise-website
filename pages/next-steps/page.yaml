@@ -1,0 +1,87 @@
+# /next-steps, page system phase 3 (2026-11-26). Replaces build_page.py's sage copy of _src/next-steps.html.
+# Build:   python -I pages/build_spec.py next-steps
+# Lint:    python -I qa/lint_page.py next-steps
+# Copy:    the live page's copy with the language audit's next-steps fixes (ops/website-strategy/2026-11-25-language-audit.md):
+#          "All you have to do is respond", the pastors-contact line, the baptism and NEXT Steps bodies restored from
+#          the old site, "Join us for Baptism Weekend!".
+# Photos:  hero rise-baptism.jpg (3:2; rise-jesus.jpg is portrait and is dropped); closing rise-new-family-dinner.jpg.
+# Anchors: #jesus, #baptism, #dinner, #class (the home page and ANCHOR_LINKS point here).
+
+slug: next-steps
+title: Next Steps
+topic: next-steps
+
+sections:
+  - hero.photo:
+      eyebrow: Next steps
+      h1: "What's your next step?"
+      lead: "We want to help you find your next step!"
+      links:
+        - {text: Start with Jesus, href: "#jesus"}
+        - {text: Baptism, href: "#baptism"}
+        - {text: New Family Dinner, href: "#dinner"}
+        - {text: Next Steps class, href: "#class"}
+      photo: rise-baptism.jpg
+
+  - steps:
+      tone: ink2
+      items:
+        - id: jesus
+          title: Follow Jesus
+          body: >-
+            If you want to know God better, or you sense something isn't right between you and Him, you don't need to
+            wait. God loves you and is waiting with open arms. You don't have to clean yourself up first. All you have
+            to do is respond, and it's not hard to do!
+          bullets:
+            - "Admit you have sinned and need forgiveness."
+            - "Believe the good news of God's love for you."
+            - "Confess your sins and ask for God's forgiveness."
+            - "Take practical steps to grow: baptism and becoming part of the church."
+          quote: >-
+            Lord Jesus, come into my heart and change my life. I recognize now that I am a sinner and I need you. Help
+            me, Lord, to live for You, to honor You, and give You my all. From this day forward, I'll never be the
+            same. In Jesus' name, amen.
+          note: "Prayed that prayer? [Tell us](/start-with-jesus), so one of our pastors can contact you."
+        - id: baptism
+          title: Get baptized
+          body: >-
+            Jesus asked his followers to be baptized as an outward expression of what God has done in their hearts.
+            Baptism symbolizes Jesus' death and resurrection, and that a person has new life through Him. We will be
+            glad to guide you through this step of obedience.
+          bullets:
+            - Accept Jesus as your Lord and Savior.
+            - Register for baptism.
+            - Invite your friends and family.
+            - Join us for Baptism Weekend!
+          buttons:
+            - {primary: Register for baptism, href: /events/waterbaptism}
+            - {ghost: Ask a question, href: "mailto:hello@risechurchtx.com?subject=Water%20Baptism"}
+        - id: dinner
+          title: New Family Dinner
+          body: >-
+            New to RISE? Join us for a relaxed evening: a free meal, time with our pastors and team, and other families
+            who are new too. Kids are welcome and have their own area. No need to bring anything.
+          note: "Monthly, 7p-8:30p"
+          buttons:
+            - {primary: Register for dinner, href: "https://risechurchtx2018.churchcenter.com/registrations/events/category/4001"}
+        - id: class
+          title: Next Steps class
+          body:
+            - >-
+              NEXT Steps is a monthly class where you'll learn how to connect to the life of our church and how God has
+              created you to thrive alongside others who want more for you than from you.
+            - NEXT Steps Online is conducted virtually in two 1.5-hour sessions, held on two consecutive Mondays each month.
+          bullets:
+            - "Part one: our beliefs, values, leadership, finances and how the church is structured."
+            - "Part two: your personality and gifts, your purpose, and finding a serve team."
+          note: "Just bring yourself. We'll provide a NEXT Steps book for you to follow along."
+          buttons:
+            - {primary: Register for the class, href: "https://risechurchtx2018.churchcenter.com/registrations/events/category/108268"}
+
+closing:
+  title: Take your next step
+  line: "Sundays at 8a, 9:30a & 11:15a at Pedrotti's Ranch, Helotes. We can't wait to see you!"
+  buttons:
+    - {primary: Plan your visit, href: /planyourvisit}
+    - {ghost: Get directions, href: maps}
+  photo: rise-new-family-dinner.jpg

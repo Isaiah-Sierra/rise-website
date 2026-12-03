@@ -1,0 +1,45 @@
+# /contact, page system phase 3 (2026-11-26).
+# Build:   python -I pages/build_spec.py contact
+# Lint:    python -I qa/lint_page.py contact
+# Copy:    the live page's copy, with the language audit's /contact fixes (ops/website-strategy/2026-11-25-language-audit.md):
+#          intro and the call/email line restored from the old /contact page, care line top 15 #13.
+#          mailto:hello@ stays exact: RISE-HEADER opens it as the contact pop-up form (round 5).
+# Closing: rise-new-here-desk.jpg (tagged contact in phase 3).
+
+slug: contact
+title: Contact
+topic: contact
+
+sections:
+  - hero.text:
+      eyebrow: We'd love to hear from you
+      h1: Contact
+      lead:
+        - "Thank you for your interest in RISE Church! Our office hours are Monday to Thursday, 9a-4p."
+        - "If you just can't wait to talk to us, you can call us at 210-310-3057 or email us at hello@risechurchtx.com."
+
+  - cards:
+      tone: ink2
+      cols: 2
+      items:
+        - {eyebrow: Call, title: 210-310-3057, href: "tel:210-310-3057"}
+        - {eyebrow: Email, title: hello@risechurchtx.com, href: "mailto:hello@risechurchtx.com"}
+        - {eyebrow: Sundays, title: "Pedrotti's Ranch, 13715 FM 1560 N, Helotes, TX 78023", href: maps}
+        - {eyebrow: Office & mailing address, title: "12274 Bandera Rd, Suite 109, Helotes, TX 78023", href: "https://www.google.com/maps?q=12274+Bandera+Rd+Suite+109+Helotes+TX+78023"}
+
+  - band:
+      tone: navy
+      eyebrow: Get help
+      h2: Need care or a pastor?
+      body: Submit a help request and let us know how we can support you.
+      buttons:
+        - {light: Submit a help request, href: "https://risechurchtx2018.churchcenter.com/people/forms/938765"}
+        - {ghost: Request prayer, href: "https://forms.gle/z11UDhKyPA4Kg9wf7"}
+
+closing:
+  title: Come see us Sunday
+  line: "Sundays at 8a, 9:30a & 11:15a at Pedrotti's Ranch, Helotes. We can't wait to see you!"
+  buttons:
+    - {primary: Plan your visit, href: /planyourvisit}
+    - {ghost: Get directions, href: maps}
+  photo: rise-new-here-desk.jpg

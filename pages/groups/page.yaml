@@ -1,0 +1,60 @@
+# /groups, page system phase 3 (2026-11-26). Was build_page.py route "groups" (pages/_src/groups.html).
+# Build:   python -I pages/build_spec.py groups
+# Lint:    python -I qa/lint_page.py groups
+# Copy:    the live page's copy with the language audit's /groups fixes (2026-11-25-language-audit.md): the old tagline as
+#          the eyebrow, "What are Groups?" with the old body, the app copy replaced (top-15 #14), "Core groups" without
+#          "Offered every season.", the old Freedom line, and the old page's "Lead a group" and "What do you do in a Group?"
+#          restored. The only groups photo (rise-group-table.jpg) is the closing, so the hero is text.
+
+slug: groups
+title: Groups
+topic: groups
+
+sections:
+  - hero.text:
+      eyebrow: Find Family, Connect & Grow
+      h1: Groups
+      lead: Groups meet weekly in homes, coffee shops and offices.
+      buttons:
+        - {primary: Find a group, href: "https://risechurchtx2018.churchcenter.com/groups"}
+        - {ghost: Lead a group, href: "https://risechurchtx2018.churchcenter.com/people/forms/703465"}
+
+  - band:
+      tone: ink2
+      h2: What are Groups?
+      body:
+        - A Group is a place where you can find freedom and walk in wholeness. Groups help us stay connected with our spiritual family.
+        - We are so excited to have you be a part of a small group! Search the directory to find a group, join, or reach out to the leader with any questions.
+
+  - cards:
+      h2: Core groups
+      cols: 4
+      items:
+        - {title: Freedom, text: Remove what hinders a deeper relationship with God and live the victorious life you were designed to live.}
+        - {title: Foundations, text: For new believers and longtime followers of Jesus who want a strong biblical foundation.}
+        - {title: Financial Peace, text: "Pay off debt, budget, save and give generously, God's way."}
+        - {title: "Re|engage", text: "For married couples: learn to communicate well, resolve conflict and grow closer to your spouse."}
+
+  - band:
+      tone: navy
+      eyebrow: Lead a group
+      h2: "You won't do it alone"
+      body: >-
+        Leading a group is simpler than you think, and you won't do it alone. We'll equip you every step of the way.
+        It's one of the best ways to Reach People and Build Lives.
+      buttons:
+        - {light: Lead a group, href: "https://risechurchtx2018.churchcenter.com/people/forms/703465"}
+
+  - faq:
+      h2: Questions
+      items:
+        - {q: "What exactly do you do in a Group?", a: "Every group looks a little different, but the heart is the same: real conversation, real relationships, and real growth."}
+
+closing:
+  title: Find a group
+  line: "Search the directory to find a group, join, or reach out to the leader with any questions. We can't wait to see you!"
+  buttons:
+    - {primary: Find a group, href: "https://risechurchtx2018.churchcenter.com/groups"}
+    - {ghost: Plan your visit, href: /planyourvisit}
+  photo: rise-group-table.jpg
+  visit_label: Sundays

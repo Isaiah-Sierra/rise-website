@@ -1,0 +1,62 @@
+<style type="text/css">
+/*=============== SQUARE STUDIO TABBED CONTENT PLUGIN START ===============*/
+/* Container bar extending across the width */
+/* Container bar extending across the width */
+</style>
+<script>
+$(document).ready(function() {
+  var $tabTrigger = $('.tabs-start');
+  
+  if ($tabTrigger.length) {
+    // Squarespace 7.0 Index Section targeting
+    var $triggerSection = $tabTrigger.closest('.Index-page, .page-section, main > section, article');
+    var $followingSections = $triggerSection.nextAll('.Index-page, .page-section, main > section, article');
+    var $tabNav = $('<div class="tabs-container"></div>');
+    var sectionList = [];
+
+    $('.tab-section').each(function(index) {
+      var tabTitle = $(this).text().trim();
+      var $targetSection = $followingSections.eq(index);
+
+      if ($targetSection.length) {
+        sectionList.push($targetSection);
+        
+        if (index === 0) {
+          $targetSection.show().addClass('tab-section-show');
+        } else {
+          $targetSection.hide().addClass('tab-section-hide');
+        }
+
+        var $btn = $('<button class="tab-btn" type="button">' + tabTitle + '</button>');
+        if (index === 0) $btn.addClass('active');
+
+        $btn.on('click', function(e) {
+          e.preventDefault();
+          $('.tab-btn').removeClass('active');
+          $(this).addClass('active');
+
+          // Hide all tab sections
+          $.each(sectionList, function(i, $sec) {
+            $sec.hide().removeClass('tab-section-show').addClass('tab-section-hide');
+          });
+
+          // Show active tab section
+          $targetSection.fadeIn(300).removeClass('tab-section-hide').addClass('tab-section-show');
+          
+          // Re-initialize 7.0 blocks layout
+          if (window.Squarespace && window.Squarespace.initializeLayoutBlocks) {
+            window.Squarespace.initializeLayoutBlocks();
+          }
+          window.dispatchEvent(new Event('resize'));
+        });
+
+        $tabNav.append($btn);
+      }
+      $(this).hide();
+    });
+
+    $tabTrigger.replaceWith($tabNav);
+  }
+});
+</script>
+<!-- SQUARE STUDIO TABBED CONTENT PLUGIN END -->

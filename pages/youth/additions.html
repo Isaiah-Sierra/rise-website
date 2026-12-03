@@ -1,0 +1,191 @@
+<!--
+  Rise Youth page additions. DRAFT, 2026-11-25. Not wired into build_page.py.
+  Review: ops/website-strategy/2026-11-25-youth-page-review.md
+
+  Rules this file follows:
+  - Every class exists in ops/website-strategy/squarespace/home/source-vercel.css
+    or in pages/youth/inject.html (checked by script, see the review doc).
+  - Every fact is sourced (old /youth, /youth-what-to-expect, /youthcontact,
+    /events?category=RISEYTH, Planning Center forms). Unknowns are marked
+    QUESTION in comments and left out of the visible copy.
+  - "mx-auto w-full max-w-7xl px-5 sm:px-8" is the redesign's <Container>.
+    "mb-10 max-w-3xl" + display h2 is <SectionTitle>.
+
+  Paste order in the page (inside #rise-page, before <footer>):
+    A. hero CTA row (replaces the existing one)
+    B. Sunday nights: location line (append under the existing <dl>)
+    C. What a night looks like           NEW
+    D. Upcoming youth events (auto)      NEW
+    E. Summer camp callout               NEW
+    F. The Rise Youth year               NEW
+    G. For parents                       NEW
+    H. First night questions: 4 extra <details> (append to the existing list)
+    I. Events script (goes after the page-insert code, beside the existing rise-events IIFE)
+-->
+
+<!-- A. HERO CTA ROW. Replaces <div class="mt-8 flex flex-wrap gap-3">...</div> in the hero.
+     Form 746789 = "RISE Youth New Student Connection Card" (Planning Center, not archived);
+     the old page called it "Plan Your Visit". youth@ is the address on the old /youth and live /youthcontact.
+     QUESTION: is youth@risechurchtx.com still monitored? The redesign switched to hello@. -->
+<div class="mt-8 flex flex-wrap gap-3">
+  <a href="https://risechurchtx2018.churchcenter.com/people/forms/746789" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Plan your first Sunday night<span class="sr-only"> (opens in a new tab)</span></a>
+  <a href="https://www.instagram.com/riseyouthtx/" class="btn btn-ghost">Follow @riseyouthtx</a>
+</div>
+
+<!-- B. SUNDAY NIGHTS: LOCATION. Append directly after the closing </dl> of the Sunday nights block. -->
+<p class="mt-6 text-mist/85"><strong class="text-white">Pedrotti&#x27;s Ranch, Lone Oak Building.</strong> 13715 FM 1560 N, Helotes, TX 78023. Students in 6th to 12th grade.</p>
+<a href="https://maps.google.com/?q=Rise+Church+13715+FM+1560+N+Helotes+TX+78023" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm text-mist/80 underline underline-offset-4 hover:text-white">Get directions<span class="sr-only"> (opens in a new tab)</span></a>
+
+<!-- C. WHAT A NIGHT LOOKS LIKE. Source: old /youth "WHAT WILL THE NIGHT LOOK LIKE?" (also live on /youth-what-to-expect). -->
+<div class="mx-auto w-full max-w-7xl px-5 sm:px-8 pb-14">
+  <div class="mb-10 max-w-3xl">
+    <p class="eyebrow">6th to 12th grade</p>
+    <h2 class="display text-[clamp(2.4rem,6vw,4.5rem)] text-bone">What a night looks like</h2>
+  </div>
+  <ol class="list-none grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+    <li class="border-t border-white/10 pt-5">
+      <p class="display text-5xl text-crimson-text">1</p>
+      <h3 class="mt-2 text-xl font-extrabold text-white">Meet the team</h3>
+      <p class="mt-2 text-mist/80">Find the New Student Team at the red tent by the front entrance. A trained volunteer walks your student through check-in.</p>
+    </li>
+    <li class="border-t border-white/10 pt-5">
+      <p class="display text-5xl text-crimson-text">2</p>
+      <h3 class="mt-2 text-xl font-extrabold text-white">Make friends</h3>
+      <p class="mt-2 text-mist/80">That same leader introduces them to students their age and hangs out with them during service.</p>
+    </li>
+    <li class="border-t border-white/10 pt-5">
+      <p class="display text-5xl text-crimson-text">3</p>
+      <h3 class="mt-2 text-xl font-extrabold text-white">Games, a message, small groups</h3>
+      <p class="mt-2 text-mist/80">Every service has games, a message about the real Jesus, and small groups.</p>
+    </li>
+    <li class="border-t border-white/10 pt-5">
+      <p class="display text-5xl text-crimson-text">4</p>
+      <h3 class="mt-2 text-xl font-extrabold text-white">Hang out after</h3>
+      <p class="mt-2 text-mist/80">Students stick around to connect after service. Parent pick-up is 6:30 to 7:00 p.m.</p>
+    </li>
+  </ol>
+</div>
+
+<!-- D. UPCOMING YOUTH EVENTS. Filled by script I from /events?category=RISEYTH&format=json.
+     The noscript/empty text below is what shows until the fetch returns, and stays if it fails. -->
+<div class="mx-auto w-full max-w-7xl px-5 sm:px-8 pb-14">
+  <div class="mb-10 max-w-3xl">
+    <h2 class="display text-[clamp(2.4rem,6vw,4.5rem)] text-bone">Coming up</h2>
+  </div>
+  <div id="rise-youth-events" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <p class="text-mist/80">Youth events post here as soon as they&#x27;re on the calendar. Follow <a class="underline underline-offset-4 hover:text-white" href="https://www.instagram.com/riseyouthtx/">@riseyouthtx</a> for this week.</p>
+  </div>
+</div>
+
+<!-- E. SUMMER CAMP. Source: /events/2026/camp (backup pages\events\2026\camp\page.json) and Planning Center
+     signups (camp every summer 2020 to 2026). /camp currently 301s to /youth, so this block is where /camp lands.
+     QUESTION: 2027 camp dates, location, cost, and when registration opens. Until answered, the copy below
+     describes camp without a date. When answered, add a dated line and point the button at the 2027 signup. -->
+<div class="mx-auto w-full max-w-7xl px-5 sm:px-8 pb-14" id="camp">
+  <div class="rounded-lg bg-navy p-6 sm:p-8">
+    <p class="eyebrow">Every summer</p>
+    <h2 class="display text-3xl text-white sm:text-5xl">Rise Youth Camp</h2>
+    <p class="mt-3 max-w-2xl text-mist/85">Team challenges, late nights and a summer moment that stays with them. Students come home with new friendships, a stronger faith and stories they&#x27;ll keep telling. Open to incoming 6th graders through outgoing 12th graders.</p>
+    <p class="mt-3 max-w-2xl text-sm text-mist/75">Last summer: July 30 to August 2, 2026 at Deer Creek Camp in Medina, TX.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a class="btn btn-light" href="mailto:youth@risechurchtx.com?subject=Rise%20Youth%20Camp">Ask about camp</a>
+    </div>
+  </div>
+</div>
+
+<!-- F. THE RISE YOUTH YEAR. Every row is a past RISEYTH event on the live calendar or the backup.
+     Glow Party "annual" per @riseyouthtx; Friendsgiving "annual" per the 2023 event page.
+     QUESTION: confirm these repeat in 2027 before publishing; drop any that won't. -->
+<div class="mx-auto w-full max-w-7xl px-5 sm:px-8 pb-14">
+  <div class="mb-10 max-w-3xl">
+    <h2 class="display text-[clamp(2.4rem,6vw,4.5rem)] text-bone">A year at Rise Youth</h2>
+    <p class="mt-4 text-lg text-mist/85">Sunday nights are the heartbeat. These are the nights students circle on the calendar.</p>
+  </div>
+  <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <li class="border-t border-white/10 pt-5">
+      <p class="eyebrow">August</p>
+      <h3 class="mt-1 text-xl font-extrabold text-white">Back to School Prayer</h3>
+      <p class="mt-2 text-mist/80">A Sunday moment praying over students, teachers and school staff before the year starts.</p>
+    </li>
+    <li class="border-t border-white/10 pt-5">
+      <p class="eyebrow">August</p>
+      <h3 class="mt-1 text-xl font-extrabold text-white">Next Gen Sunday</h3>
+      <p class="mt-2 text-mist/80">Students lead the weekend: on platform, behind the scenes and everywhere in between.</p>
+    </li>
+    <li class="border-t border-white/10 pt-5">
+      <p class="eyebrow">October</p>
+      <h3 class="mt-1 text-xl font-extrabold text-white">Glow Party</h3>
+      <p class="mt-2 text-mist/80">Neon mini golf, dancing, photo ops and food. Bring a friend.</p>
+    </li>
+    <li class="border-t border-white/10 pt-5">
+      <p class="eyebrow">November</p>
+      <h3 class="mt-1 text-xl font-extrabold text-white">Friendsgiving</h3>
+      <p class="mt-2 text-mist/80">Students bring a favorite dish and a game.</p>
+    </li>
+    <li class="border-t border-white/10 pt-5">
+      <p class="eyebrow">May</p>
+      <h3 class="mt-1 text-xl font-extrabold text-white">Graduation Sunday</h3>
+      <p class="mt-2 text-mist/80">We recognize our high school seniors in Sunday services and pray over them.</p>
+    </li>
+    <li class="border-t border-white/10 pt-5">
+      <p class="eyebrow">June</p>
+      <h3 class="mt-1 text-xl font-extrabold text-white">Move Up Sunday</h3>
+      <p class="mt-2 text-mist/80">5th graders move up from Rise Kids and join Rise Youth.</p>
+    </li>
+  </ul>
+</div>
+
+<!-- G. FOR PARENTS. Source: old /youth "PARENT RESOURCES" tab, /youthcontact.
+     QUESTION: is the text line (210-985-9854, keyword "Youth") still active? The old link went through a
+     Mailchimp tracker, not an sms: link. If it is dead, delete that <li>.
+     QUESTION: who leads Rise Youth (name, title, photo) for a "Meet the leaders" row? Not on any source page.
+     QUESTION: add form 1124900 "RISE Youth Serve Team Interest form" as a "Serve with students" link? -->
+<div class="mx-auto w-full max-w-7xl px-5 sm:px-8 grid gap-10 pb-14 lg:grid-cols-2 lg:items-center">
+  <img alt="Rise Youth students on a Sunday night" loading="lazy" width="1000" height="667" decoding="async" class="rounded-3xl" style="color:transparent" src="https://images.squarespace-cdn.com/content/v1/586c2259579fb3ccd8b5cd4a/96d00ad0-0ee0-4786-91ad-eca9895660a6/DSCF3103.jpg?format=1000w"/>
+  <div>
+    <p class="eyebrow">For parents</p>
+    <h2 class="display text-3xl text-bone sm:text-5xl">We&#x27;re in this with you</h2>
+    <p class="mt-4 text-lg text-mist/85">Our goal is to partner with you in helping your student become more like Jesus.</p>
+    <ul class="mt-6 space-y-4 text-mist/85">
+      <li><strong class="text-white">Weekly text updates:</strong> text <a class="underline underline-offset-4 hover:text-white" href="sms:+12109859854?&amp;body=Youth">Youth to 210-985-9854</a> for the essentials, straight from a youth leader.</li>
+      <li><strong class="text-white">First time?</strong> Fill out the <a class="underline underline-offset-4 hover:text-white" href="https://risechurchtx2018.churchcenter.com/people/forms/746789" target="_blank" rel="noopener noreferrer">new student connection card<span class="sr-only"> (opens in a new tab)</span></a> and we&#x27;ll be looking for you.</li>
+      <li><strong class="text-white">Questions:</strong> email <a class="underline underline-offset-4 hover:text-white" href="mailto:youth@risechurchtx.com?subject=Rise%20Youth">youth@risechurchtx.com</a>.</li>
+      <li><strong class="text-white">This week:</strong> follow <a class="underline underline-offset-4 hover:text-white" href="https://www.instagram.com/riseyouthtx/">@riseyouthtx</a> on Instagram.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- H. FIRST NIGHT QUESTIONS: append these four <details> to the existing list (after "Where do we find the team the first time?").
+     QUESTION: safety. The old site says only "a trained volunteer walks your student through check-in".
+     Planning Center has a weekly "Youth" check-in event (id 298114). Confirm: do students check in on a
+     kiosk, are volunteers background-checked, is there a pick-up code? Add a "How do you keep students safe?"
+     answer only with his wording. -->
+<details class="group py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-white">What grades is Rise Youth for?<span aria-hidden="true" class="text-2xl text-crimson-text transition-transform group-open:rotate-45">+</span></summary><p class="mt-3 max-w-3xl text-mist/80">6th through 12th grade. Students move up from Rise Kids the summer before 6th grade, on Move Up Sunday.</p></details>
+<details class="group py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-white">What happens the first night?<span aria-hidden="true" class="text-2xl text-crimson-text transition-transform group-open:rotate-45">+</span></summary><p class="mt-3 max-w-3xl text-mist/80">Drop off at the New Student table. We connect your student with one of our trained volunteers, who walks them through check-in, introduces them to students their age and hangs out with them during service.</p></details>
+<details class="group py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-white">When do I pick up?<span aria-hidden="true" class="text-2xl text-crimson-text transition-transform group-open:rotate-45">+</span></summary><p class="mt-3 max-w-3xl text-mist/80">Service ends at 6:30 p.m. Pick-up is 6:30 to 7:00 p.m.; students hang out and connect until you arrive.</p></details>
+<details class="group py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-white">How do I stay in the loop?<span aria-hidden="true" class="text-2xl text-crimson-text transition-transform group-open:rotate-45">+</span></summary><p class="mt-3 max-w-3xl text-mist/80">Text Youth to 210-985-9854 for weekly updates, follow @riseyouthtx on Instagram, or email youth@risechurchtx.com.</p></details>
+
+<!-- I. EVENTS SCRIPT. Plain ES5 to match the existing rise-events IIFE. Same-origin Squarespace JSON.
+     Verified 2026-11-25: /events?category=RISEYTH&format=json returns {upcoming:[], past:[8 events]},
+     all tagged RISEYTH. Times render in America/Chicago (Helotes). -->
+<script>
+(function(){
+  var box = document.getElementById('rise-youth-events'); if (!box) return;
+  fetch('/events?category=RISEYTH&format=json', {credentials:'same-origin'}).then(function(r){return r.json();}).then(function(j){
+    var now = Date.now();
+    var up = (j.upcoming || []).filter(function(e){ return (e.endDate || e.startDate) >= now; }).slice(0, 3);
+    if (!up.length) return; // keep the fallback copy already in the box
+    var mon = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+    var esc = function(s){ var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; };
+    var tz = 'America/Chicago';
+    box.innerHTML = up.map(function(e){
+      var d = new Date(e.startDate);
+      var m = Number(d.toLocaleString('en-US', {month:'numeric', timeZone:tz})) - 1;
+      var day = d.toLocaleString('en-US', {day:'numeric', timeZone:tz});
+      var when = d.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', timeZone:tz}) + ', ' + d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', timeZone:tz}).replace(' AM',' a.m.').replace(' PM',' p.m.');
+      var ex = (e.excerpt || '').replace(/<[^>]+>/g,'').trim();
+      return '<a class="group flex h-full gap-5 border-t border-white/10 pt-5" href="' + esc(e.fullUrl) + '"><span class="display w-16 shrink-0 text-crimson-text"><span class="block text-sm tracking-[0.2em]">' + mon[m] + '</span><span class="block text-5xl">' + day + '</span></span><span class="min-w-0"><h3 class="text-lg font-semibold text-white group-hover:underline">' + esc(e.title) + '</h3><span class="block text-sm text-mist/75">' + when + '</span>' + (ex ? '<span class="mt-1 line-clamp-2 block text-sm text-mist/80">' + esc(ex) + '</span>' : '') + '</span></a>';
+    }).join('');
+  }).catch(function(){});
+})();
+</script>

@@ -1,0 +1,94 @@
+# /missions, page system phase 3 (2026-11-26). Was build_page.py route "outreach" (pages/_src/outreach.html).
+# Build:   python -I pages/build_spec.py missions
+# Lint:    python -I qa/lint_page.py missions
+# Copy:    the live page's copy with the language audit's /missions fixes (2026-11-25-language-audit.md): H1 is the menu
+#          label "Local & Global Outreach" (section 15), Serve Day in the old page's voice (numbers kept as live),
+#          "!" back on Monthly outreach, the Easter thank-you line restored.
+# Photos:  hero 4:3 in the 3:2 slot (11%); Serve Day as a captioned 3-up row; the rally photo is the closing
+#          (rise-making-lunch.jpg is portrait and no slot takes it, so it is off the page).
+
+slug: missions
+title: Local & Global Outreach
+topic: missions
+
+sections:
+  - hero.photo:
+      h1: Local & Global Outreach
+      lead: >-
+        God's mission starts in our hearts, works through our families, impacts our neighborhoods, transforms our
+        entire city, and then keeps spreading to the ends of the earth. We are all created with unique gifts and
+        abilities and with different spheres of influence, and we believe that we are all called to display the love of
+        Christ and share the good news, both with our neighbors and around the world.
+      buttons:
+        - {primary: Find a serve opportunity, href: "https://risechurchtx2018.churchcenter.com/registrations/events/category/78768"}
+        - {ghost: Our mission partners, href: "#partners"}
+      photo: rise-first-responder-baskets.jpg
+
+  - gallery:
+      tone: ink2
+      h2: Serve Day
+      lead: >-
+        Every year, we gather as a church family to make a BIG impact on our communities. From feeding those
+        experiencing homelessness to partnering with local schools, there's nothing like Serve Day! At Serve Day 2026,
+        695 people served across 43 projects in one morning.
+      photos:
+        - {photo: rise-prayer-before-serving.jpg, caption: Praying together before Serve Day starts}
+        - {photo: rise-serve-team.jpg, caption: A Serve Day team}
+        - {photo: rise-serve-day-friends.jpg, caption: Serve Day 2026}
+
+  - cards:
+      cols: 2
+      items:
+        - title: Monthly outreach
+          text: Teams serve the community through projects and events every month. You, too, can sign up to make a difference in our community!
+          links:
+            - {text: Upcoming opportunities, href: "https://risechurchtx2018.churchcenter.com/registrations/events/category/78768"}
+        - title: Easter egg hunt
+          text: >-
+            At the Helotes Community Easter Egg Hunt we gave out 500 eggs, 17 volunteers served, and we welcomed over
+            500 people to join in the fun. Thank you for giving, serving, and making moments like this possible!
+        - title: Global outreach
+          text: God's love has no borders. RISE financially supports missionaries in many different countries and gives regularly to ministry partners around the world.
+          links:
+            - {text: Our world partners, href: "#world-partners"}
+            - {text: Give to missions, href: "https://pushpay.com/g/risechurchtx"}
+        - title: "Belize, February 8 to 13, 2027"
+          text: "We're partnering with Children's Cup to serve meals, host fun activities and connect with our friends, world-changing kids. Are you in?"
+          links:
+            - {text: Apply for the trip, href: "https://risechurchtx2018.churchcenter.com/people/forms/1231274"}
+
+  - cards:
+      tone: ink2
+      id: partners
+      h2: Our partners
+      lead: Organizations your generosity supports, here in Helotes and around the world.
+      cols: 2
+      items:
+        - title: Local partners
+          links:
+            - {text: Society of St. Vincent de Paul of Helotes, href: "https://www.svdphelotes.org/"}
+            - {text: Ransomed Life, href: "https://www.ransomedlifetexas.org/"}
+            - {text: Wish for Our Heroes, href: "https://www.wishforourheroes.org/"}
+            - {text: "Harper's Chapel", href: "https://harperscbc.com/"}
+            - {text: CASA, href: "https://www.casa-satx.org/"}
+        - title: World partners
+          id: world-partners
+          links:
+            - {text: ARC, href: "https://www.arcchurches.com/"}
+            - {text: "Children's Cup", href: "https://childrenscup.org/"}
+            - {text: Convoy of Hope, href: "https://www.convoyofhope.org/"}
+            - {text: "FIRM, The Fellowship of Israel Related Ministries", href: "https://firm.org.il/"}
+            - {text: Kingdom Ministries International, href: "https://www.mykmi.org"}
+            - {text: One by One, href: "https://onebyone.net/"}
+            - {text: One Child, href: "https://onechild.org/"}
+            - {text: Wildbranch, href: "https://www.wildbranch.jp"}
+            - {text: World Compassion, href: "https://www.worldcompassion.tv"}
+
+closing:
+  title: Serve with us
+  line: "Teams serve the community through projects and events every month. We can't wait to see you!"
+  buttons:
+    - {primary: Find a serve opportunity, href: "https://risechurchtx2018.churchcenter.com/registrations/events/category/78768"}
+    - {ghost: Give to missions, href: "https://pushpay.com/g/risechurchtx"}
+  photo: rise-serve-day-rally.jpg
+  visit_label: Sundays

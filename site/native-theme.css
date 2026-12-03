@@ -1,0 +1,444 @@
+/* rise-native-theme: dark redesign skin for risechurchtx.com NATIVE Squarespace 7.1 pages.
+   Source: site/native-theme.css. QA: native-qa/ (qa_native.py).
+   Install: Settings > Advanced > Code Injection > Header, wrapped in a style element,
+   AFTER the rise-site-header snippet (which already loads Archivo from Google Fonts).
+   Scope: only Squarespace classes. Pages that render #rise-home / #rise-page keep their own look;
+   their native footer is hidden. Making Change (#mcpage, code block) is not restyled.
+   Tokens: ink #0e1114, ink-2 #151a1f, ink-3 #1d232a, navy #243348, bone #efe9de, mist #e7e3ea,
+   crimson #e00b40 / deep #c20a37 / text #f44a6f, teal #12adab. */
+
+/* 1. Palette remap. Every 7.1 color variable is derived from these, and the site only uses the
+   root theme (sections are "white-bold", which has no rule of its own), so this flips the whole
+   site dark in one place: white -> ink, black -> mist, light accent -> ink-2. */
+html:root {
+  --white-hsl: 210, 17.65%, 6.67%;
+  --black-hsl: 274.29, 14.29%, 90.39%;
+  --accent-hsl: 345.07, 90.64%, 46.08%;
+  --lightAccent-hsl: 210, 19.23%, 10.2%;
+  --darkAccent-hsl: 215, 33.33%, 21.18%;
+  --safeInverseAccent-hsl: 0, 0%, 100%;
+  --safeLightAccent-hsl: 0, 0%, 100%;
+  --safeInverseLightAccent-hsl: 274.29, 14.29%, 90.39%;
+  --safeDarkAccent-hsl: 345.07, 90.64%, 46.08%;
+  --safeInverseDarkAccent-hsl: 0, 0%, 100%;
+
+  --heading-font-font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --body-font-font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --meta-font-font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --site-navigation-font-font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --primary-button-font-font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --secondary-button-font-font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --tertiary-button-font-font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --body-font-font-weight: 400;
+  --body-font-line-height: 1.6em;
+  --heading-font-font-weight: 800;
+  --heading-font-line-height: 1.05em;
+
+  /* Headings bone, links mist with a crimson rule, form fields on ink-2. */
+  --headingExtraLargeColor: #efe9de;
+  --headingLargeColor: #efe9de;
+  --headingMediumColor: #efe9de;
+  --headingSmallColor: #efe9de;
+  --headingLinkColor: #efe9de;
+  --sqsp-heading-1-color: #efe9de;
+  --sqsp-heading-2-color: #efe9de;
+  --sqsp-heading-3-color: #efe9de;
+  --sqsp-heading-4-color: #efe9de;
+  --paragraphLinkColor: #e7e3ea;
+  --primaryButtonBackgroundColor: #e00b40;
+  --primaryButtonTextColor: #fff;
+  --secondaryButtonBackgroundColor: rgba(255, 255, 255, .08);
+  --secondaryButtonTextColor: #e7e3ea;
+  --tertiaryButtonBackgroundColor: #efe9de;
+  --tertiaryButtonTextColor: #0e1114;
+  --tweak-form-block-field-fill-color: #151a1f;
+  --tweak-form-block-field-fill-color-on-background: #151a1f;
+  --tweak-form-block-field-border-color: rgba(231, 227, 234, .28);
+  --tweak-form-block-field-border-color-on-background: rgba(231, 227, 234, .28);
+  --tweak-form-block-field-input-color: #e7e3ea;
+  --tweak-form-block-field-input-color-on-background: #e7e3ea;
+  --tweak-form-block-field-accent-color: #12adab;
+  --tweak-form-block-field-accent-color-on-background: #12adab;
+  --tweak-form-block-title-color: #efe9de;
+  --tweak-form-block-description-color: rgba(231, 227, 234, .78);
+  --tweak-form-block-caption-color: rgba(231, 227, 234, .78);
+  --tweak-form-block-option-color: #e7e3ea;
+  --tweak-form-block-button-background-color: #e00b40;
+  --tweak-form-block-button-text-color: #fff;
+  --tweak-accordion-block-background-color: transparent;
+  --tweak-gallery-lightbox-background-color: rgba(14, 17, 20, .97);
+  --tweak-gallery-lightbox-icon-color: #e7e3ea;
+  --tweak-gallery-icon-color: #e7e3ea;
+  --tweak-gallery-icon-background-color: rgba(14, 17, 20, .7);
+  --announcement-bar-background-color: #e00b40;
+  --announcement-bar-text-color: #fff;
+  color-scheme: dark;
+  background: #0e1114;
+}
+
+/* 2. Page canvas and base type. */
+body:not(:has(#rise-home)) { background: #0e1114; color: #e7e3ea; }
+#siteWrapper, #page, #sections, #page-regions, #footer-sections { background-color: #0e1114; }
+#siteWrapper { font-family: Archivo, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+#siteWrapper ::selection { background: #e00b40; color: #fff; }
+#siteWrapper :focus-visible { outline: 2px solid #12adab; outline-offset: 3px; }
+
+/* Optional film grain, like the redesign; skipped where the redesign markup draws its own. */
+body:not(:has(#rise-home)):not(:has(#rise-page)):not(:has(#mcpage))::after {
+  content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Text blocks. */
+#siteWrapper .sqs-html-content { font-family: Archivo, "Helvetica Neue", Arial, sans-serif; }
+#siteWrapper .sqs-html-content p,
+#siteWrapper .sqs-html-content li { color: rgba(231, 227, 234, .88); }
+#siteWrapper .sqs-html-content strong { color: #fff; font-weight: 700; }
+#siteWrapper .sqs-html-content a,
+#siteWrapper .eventitem-column-content a:not(.sqs-block-button-element),
+#siteWrapper .blog-item-content a:not(.sqs-block-button-element) {
+  color: #e7e3ea; text-decoration: underline; text-decoration-color: #e00b40; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+#siteWrapper .sqs-html-content a:hover { color: #fff; text-decoration-color: #f44a6f; }
+
+/* Display headings: Archivo wide (wdth 125; round 3 narrowed it to 80, restored in round 6), uppercase, heavy. h1/h2 get the full display treatment. */
+#siteWrapper .sqs-html-content h1,
+#siteWrapper .sqs-html-content h2,
+#siteWrapper .eventitem-title,
+#siteWrapper .blog-item-title .entry-title,
+#siteWrapper .system-page h1 {
+  font-family: Archivo, Arial, sans-serif; font-weight: 850; font-stretch: 125%; font-variation-settings: "wdth" 125;
+  text-transform: uppercase; letter-spacing: -.02em; line-height: .95; color: #efe9de;
+}
+#siteWrapper .sqs-html-content h3,
+#siteWrapper .sqs-html-content h4 {
+  font-family: Archivo, Arial, sans-serif; font-weight: 800; font-stretch: 112%; font-variation-settings: "wdth" 112;
+  letter-spacing: -.005em; line-height: 1.15; color: #efe9de;
+}
+#siteWrapper .sqs-html-content h1 a,
+#siteWrapper .sqs-html-content h2 a,
+#siteWrapper .sqs-html-content h3 a,
+#siteWrapper .sqs-html-content h4 a { color: #efe9de; text-decoration: underline; text-decoration-color: #e00b40; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+#siteWrapper .sqs-html-content .sqsrte-large { color: #efe9de; }
+
+/* 3. Buttons: anything you press is a pill. */
+#siteWrapper .sqs-block-button-element,
+#siteWrapper .sqs-button-element--primary,
+#siteWrapper .sqs-button-element--secondary,
+#siteWrapper .sqs-button-element--tertiary,
+#siteWrapper .sqs-editable-button,
+#siteWrapper .sqs-system-button,
+#siteWrapper .eventlist-button,
+#siteWrapper .newsletter-form-button,
+#siteWrapper .form-submit-button,
+.sqs-popup-overlay .sqs-editable-button,
+.lightbox .form-submit-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  box-sizing: border-box; min-height: 44px; padding: .7em 1.4em !important; border: 0; border-radius: 999px !important;
+  background: #e00b40 !important; color: #fff !important;
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif !important; font-weight: 650 !important; font-size: 15px !important;
+  line-height: 1.2 !important; letter-spacing: .01em !important; text-decoration: none !important;
+  transition: background-color .2s, transform .2s;
+}
+#siteWrapper .sqs-block-button-element:hover,
+#siteWrapper .sqs-button-element--primary:hover,
+#siteWrapper .sqs-editable-button:hover,
+#siteWrapper .sqs-system-button:hover,
+#siteWrapper .eventlist-button:hover,
+#siteWrapper .form-submit-button:hover { background: #c20a37 !important; opacity: 1 !important; }
+#siteWrapper .sqs-button-element--secondary { background: rgba(255, 255, 255, .08) !important; color: #e7e3ea !important; }
+#siteWrapper .sqs-button-element--secondary:hover { background: rgba(255, 255, 255, .15) !important; }
+#siteWrapper .sqs-button-element--tertiary { background: #efe9de !important; color: #0e1114 !important; }
+#siteWrapper .sqs-button-element--tertiary:hover { background: #fff !important; }
+#siteWrapper .sqs-block-button-element:active,
+#siteWrapper .eventlist-button:active { transform: scale(.97); }
+
+/* Custom tab buttons on Plan Your Visit (plain <button class="tab-btn"> in an HTML block). */
+#siteWrapper .tabs-container { display: flex; flex-wrap: wrap; gap: 8px; }
+#siteWrapper .tabs-container .tab-btn {
+  min-height: 40px; padding: 8px 16px; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(255, 255, 255, .08); color: #e7e3ea; font: 600 14px/1.2 Archivo, Arial, sans-serif; letter-spacing: .02em;
+}
+#siteWrapper .tabs-container .tab-btn:hover,
+#siteWrapper .tabs-container .tab-btn.active,
+#siteWrapper .tabs-container .tab-btn[aria-selected="true"] { background: #e00b40; color: #fff; }
+
+/* 4. Images: anything you look at has 8px corners. */
+#siteWrapper .sqs-block-image .image-block-wrapper,
+#siteWrapper .sqs-block-image .sqs-image-shape-container-element,
+#siteWrapper .sqs-block-video .sqs-block-content,
+#siteWrapper .sqs-block-map .sqs-block-content,
+#siteWrapper .eventlist-column-thumbnail,
+#siteWrapper .gallery-masonry-item-wrapper,
+#siteWrapper .gallery-grid-item-wrapper,
+#siteWrapper .summary-thumbnail-container { border-radius: 8px; overflow: hidden; }
+
+/* 5. Events list (/events). */
+#siteWrapper .eventlist { color: #e7e3ea; }
+/* Page system phase 3 (2026-11-26): event art is 16:9; Squarespace's thumbnail box was 3:2 (padding-bottom 66.7%), a 16%
+   crop of every event graphic. The box is 16:9 now, so the art shows whole (lint L1). */
+#siteWrapper .eventlist-column-thumbnail.content-fill { padding-bottom: 0 !important; height: auto !important; aspect-ratio: 16 / 9; background: #1d232a; }
+#siteWrapper .eventlist-column-thumbnail.content-fill img { object-fit: contain !important; }
+/* RHYTHM 2026-11-25 (spacing review): 40 to 64 px under the header instead of 144, the 80rem container edge like
+   every rise page, and an even 80 px between events with the divider centred. The "Upcoming events" title
+   (#rise-events-title) is inserted by the site header script (site/build_header.py). */
+#siteWrapper .events-list { max-width: 1280px; margin-inline: auto; padding: clamp(40px, 5vw, 64px) 20px clamp(64px, 7vw, 96px) !important; }
+@media (min-width: 640px) { #siteWrapper .events-list { padding-inline: 32px !important; } }
+#siteWrapper .eventlist-event { margin: 0 !important; padding: 40px 0 !important; border-top: 1px solid rgba(255, 255, 255, .1); }
+#siteWrapper .eventlist-event:first-child { border-top: 0; padding-top: 0 !important; }
+#siteWrapper .eventlist-title,
+#siteWrapper .eventlist-title-link {
+  font-family: Archivo, Arial, sans-serif; font-weight: 800; font-stretch: 112%; font-variation-settings: "wdth" 112;
+  color: #efe9de !important; letter-spacing: -.01em; line-height: 1.1; text-decoration: none;
+}
+#siteWrapper .eventlist-title-link:hover { color: #fff !important; text-decoration: underline; text-decoration-color: #e00b40; text-underline-offset: 4px; }
+#siteWrapper .eventlist-meta,
+#siteWrapper .eventlist-meta-item,
+#siteWrapper .eventlist-meta a { color: rgba(231, 227, 234, .78) !important; font-size: 15px; }
+#siteWrapper .eventlist-meta-date { color: #f44a6f !important; font-weight: 650; letter-spacing: .02em; }
+#siteWrapper .eventlist-meta-address-maplink,
+#siteWrapper .eventlist-meta-export a { color: rgba(231, 227, 234, .78) !important; text-decoration: underline; text-decoration-color: rgba(224, 11, 64, .7); text-underline-offset: 3px; }
+#siteWrapper .eventlist-excerpt,
+#siteWrapper .eventlist-excerpt p,
+#siteWrapper .eventlist-description p { color: rgba(231, 227, 234, .86) !important; }
+#siteWrapper .eventlist-cats a { color: #f44a6f !important; }
+#siteWrapper .eventlist-datetag { background: #1d232a !important; color: #efe9de !important; border-radius: 8px; }
+#siteWrapper .eventlist-datetag-inner { background: transparent !important; }
+#siteWrapper .eventlist-datetag-startdate--month { color: #f44a6f !important; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+#siteWrapper .eventlist-datetag-startdate--day { color: #efe9de !important; font-weight: 850; }
+#siteWrapper .eventlist-datetag-status { background: #e00b40 !important; color: #fff !important; }
+#siteWrapper .eventlist-event--past .eventlist-column-thumbnail img { filter: saturate(.7); }
+#siteWrapper .eventlist .sqs-pagination,
+#siteWrapper .eventlist-pagination a { color: #e7e3ea; }
+
+/* Event detail (/events/<slug>). */
+#siteWrapper .eventitem-backlink {
+  display: inline-flex; align-items: center; gap: .4em; color: #f44a6f !important;
+  font-weight: 650; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+}
+#siteWrapper .eventitem-backlink:hover { color: #fff !important; }
+#siteWrapper .eventitem-title { font-size: clamp(2.2rem, 6vw, 4.5rem); margin-bottom: .35em; overflow-wrap: break-word; }
+#siteWrapper .eventitem-meta,
+#siteWrapper .eventitem-meta-item,
+#siteWrapper .eventitem-meta time,
+#siteWrapper .eventitem-meta a { color: rgba(231, 227, 234, .8) !important; }
+#siteWrapper .eventitem-meta-date { color: #efe9de !important; font-weight: 650; }
+#siteWrapper .eventitem-meta-export a,
+#siteWrapper .eventitem-meta-address-maplink { text-decoration: underline; text-decoration-color: rgba(224, 11, 64, .7); text-underline-offset: 3px; }
+#siteWrapper .eventitem-column-meta { border-bottom: 1px solid rgba(255, 255, 255, .1); }
+/* D6 (round 3): Squarespace prints each event's "Source URL" field as "Source: https://...churchcenter.com/..." in the
+   item footer (template field .eventitem-sourceurl). The registration link already sits in each event's own button, so
+   the raw line is hidden site-wide, including events added later. */
+#siteWrapper .eventitem-sourceurl { display: none !important; }
+
+/* 6. Blog lists and posts (/podcast, /leadership, any blog). */
+#siteWrapper .blog-single-column--container,
+#siteWrapper .blog-basic-grid--container,
+#siteWrapper .blog-side-by-side--container,
+#siteWrapper .blog-alternating-side-by-side--container { border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 2em; }
+#siteWrapper .blog-single-column--container:first-child { border-top: 0; padding-top: 0; }
+#siteWrapper .blog-title,
+#siteWrapper .blog-title a {
+  font-family: Archivo, Arial, sans-serif; font-weight: 850; font-stretch: 125%; font-variation-settings: "wdth" 125;
+  text-transform: uppercase; letter-spacing: -.015em; line-height: 1; color: #efe9de !important; text-decoration: none;
+}
+#siteWrapper .blog-title a:hover { color: #fff !important; text-decoration: underline; text-decoration-color: #e00b40; text-underline-offset: 6px; }
+#siteWrapper .blog-meta-section,
+#siteWrapper .blog-meta-section *,
+#siteWrapper .blog-item-meta-wrapper,
+#siteWrapper .blog-item-meta-wrapper * {
+  color: rgba(231, 227, 234, .72) !important; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
+}
+#siteWrapper .blog-date,
+#siteWrapper .blog-meta-item--date { color: #f44a6f !important; }
+#siteWrapper .blog-excerpt,
+#siteWrapper .blog-excerpt p { color: rgba(231, 227, 234, .86) !important; }
+#siteWrapper .blog-more-link {
+  color: #e7e3ea !important; font-weight: 650; text-decoration: underline; text-decoration-color: #e00b40; text-underline-offset: 4px;
+}
+#siteWrapper .blog-more-link:hover { color: #fff !important; }
+#siteWrapper .blog-item-title .entry-title { font-size: clamp(2.2rem, 6vw, 4.5rem); overflow-wrap: break-word; }
+#siteWrapper .blog-item-author-profile-wrapper { border-top: 1px solid rgba(255, 255, 255, .1); color: rgba(231, 227, 234, .8); }
+#siteWrapper .blog-item-author-profile-wrapper .author-name { color: #efe9de; }
+#siteWrapper .blog-item-comments,
+#siteWrapper .squarespace-comments,
+#siteWrapper .squarespace-comments * { color: #e7e3ea; border-color: rgba(255, 255, 255, .12); }
+#siteWrapper .item-pagination { border-top: 1px solid rgba(255, 255, 255, .1); background: transparent; }
+#siteWrapper .item-pagination-link,
+#siteWrapper .item-pagination-title,
+#siteWrapper .item-pagination-prev-next { color: #e7e3ea !important; }
+#siteWrapper .item-pagination-prev-next { color: #f44a6f !important; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+#siteWrapper .item-pagination-title { font-family: Archivo, Arial, sans-serif; font-weight: 800; }
+#siteWrapper .item-pagination-icon svg { stroke: #e7e3ea; }
+#siteWrapper .blog-list-pagination a,
+#siteWrapper .blog-list-pagination .older a,
+#siteWrapper .blog-list-pagination .newer a { color: #e7e3ea !important; }
+
+/* Audio block (podcast posts). */
+#siteWrapper .sqs-block-audio .sqs-audio-embed,
+#siteWrapper .sqs-block-audio .audio-block-wrapper { background: #151a1f !important; border: 1px solid rgba(255, 255, 255, .1); border-radius: 8px; color: #e7e3ea; }
+#siteWrapper .sqs-block-audio .title,
+#siteWrapper .sqs-block-audio .author { color: #efe9de !important; }
+#siteWrapper .sqs-block-audio .download a { color: #f44a6f !important; }
+
+/* 7. Galleries (/2026-series) and lightboxes. */
+#siteWrapper .gallery-masonry-item img,
+#siteWrapper .gallery-grid-item img { border-radius: 8px; }
+#siteWrapper .gallery-caption,
+#siteWrapper .gallery-caption p { color: rgba(231, 227, 234, .8) !important; }
+.gallery-lightbox-outer-wrapper,
+.gallery-lightbox-background { background: rgba(14, 17, 20, .97) !important; }
+.gallery-lightbox-control-btn { color: #e7e3ea !important; }
+.gallery-lightbox-control-btn-icon svg,
+.gallery-lightbox-control-btn-icon path { stroke: #e7e3ea !important; }
+.sqs-lightbox-slideshow,
+.yui3-lightbox2 .sqs-lightbox-slideshow,
+.sqs-lightbox-overlay { background: rgba(14, 17, 20, .97) !important; }
+.sqs-lightbox-slideshow .sqs-lightbox-close,
+.sqs-lightbox-slideshow .sqs-lightbox-previous,
+.sqs-lightbox-slideshow .sqs-lightbox-next { color: #e7e3ea !important; }
+.lightbox .lightbox-inner .lightbox-content,
+.lightbox-form-content-background { background: #151a1f !important; color: #e7e3ea; border-radius: 8px; }
+.lightbox .form-title { color: #efe9de !important; }
+.lightbox .lightbox-close { color: #e7e3ea !important; }
+
+/* 8. Forms: Squarespace form + newsletter blocks, and the form lightbox. */
+#siteWrapper .form-block,
+#siteWrapper .newsletter-block,
+.lightbox-content .form-wrapper { color: #e7e3ea; }
+#siteWrapper .form-block .form-title,
+#siteWrapper .newsletter-block .newsletter-form-header-title { color: #efe9de !important; font-family: Archivo, Arial, sans-serif; font-weight: 800; }
+#siteWrapper .form-block label,
+#siteWrapper .form-block legend,
+#siteWrapper .form-block .title,
+#siteWrapper .form-block .description,
+#siteWrapper .form-block .caption,
+#siteWrapper .form-block .caption-text,
+#siteWrapper .form-block .form-item .title,
+.lightbox-content .form-wrapper label,
+.lightbox-content .form-wrapper .title { color: #e7e3ea !important; font-family: Archivo, Arial, sans-serif; }
+#siteWrapper .form-block .description,
+#siteWrapper .form-block .caption-text,
+#siteWrapper .form-block .required { color: rgba(231, 227, 234, .78) !important; }
+#siteWrapper .form-block input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+#siteWrapper .form-block textarea,
+#siteWrapper .form-block select,
+#siteWrapper .newsletter-block input[type="email"],
+#siteWrapper .newsletter-block input[type="text"],
+.lightbox-content .form-wrapper input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+.lightbox-content .form-wrapper textarea,
+.lightbox-content .form-wrapper select {
+  background: #151a1f !important; color: #e7e3ea !important; border: 1px solid rgba(231, 227, 234, .28) !important;
+  border-radius: 8px !important; font-family: Archivo, "Helvetica Neue", Arial, sans-serif !important; font-size: 16px !important;
+}
+#siteWrapper .form-block input::placeholder,
+#siteWrapper .form-block textarea::placeholder,
+#siteWrapper .newsletter-block input::placeholder { color: rgba(231, 227, 234, .58) !important; }
+#siteWrapper .form-block input:focus,
+#siteWrapper .form-block textarea:focus,
+#siteWrapper .form-block select:focus,
+#siteWrapper .newsletter-block input:focus { border-color: #12adab !important; outline: 2px solid #12adab; outline-offset: 1px; }
+#siteWrapper .form-block .form-input-effects-border { border-color: rgba(231, 227, 234, .28) !important; border-radius: 8px; }
+#siteWrapper .form-block input[type="checkbox"],
+#siteWrapper .form-block input[type="radio"] { accent-color: #e00b40; }
+#siteWrapper .form-block .field-error,
+#siteWrapper .form-block [role="alert"] { color: #f44a6f !important; }
+#siteWrapper .form-block .form-submission-text,
+#siteWrapper .form-block .sqs-form-block-submission-html { color: #e7e3ea; }
+
+/* Church Center embeds: links styled as buttons stay pills; the Church Center modal itself is a
+   cross-origin iframe (js.churchcenter.com) and cannot be themed from this site. */
+#siteWrapper iframe[src*="churchcenter.com"] { border: 0; border-radius: 8px; background: #fff; }
+
+/* 9. Accordions. */
+#siteWrapper .accordion-block { color: #e7e3ea; }
+#siteWrapper .accordion-item__title,
+#siteWrapper .accordion-item__title-wrapper { color: #efe9de !important; font-family: Archivo, Arial, sans-serif; font-weight: 750; }
+#siteWrapper .accordion-item__click-target { color: #efe9de !important; }
+#siteWrapper .accordion-item__click-target:hover .accordion-item__title { color: #fff !important; }
+#siteWrapper .accordion-divider { color: rgba(255, 255, 255, .14) !important; background-color: rgba(255, 255, 255, .14) !important; opacity: 1 !important; }
+/* Icons (arrow / plus) draw with currentColor; do not paint backgrounds or the chevron becomes a block. */
+#siteWrapper .accordion-icon-container { color: #f44a6f !important; }
+#siteWrapper .accordion-item__description,
+#siteWrapper .accordion-item__description p,
+#siteWrapper .accordion-item__description li { color: rgba(231, 227, 234, .88) !important; }
+#siteWrapper .accordion-item__description a { color: #e7e3ea !important; text-decoration: underline; text-decoration-color: #e00b40; }
+
+/* 10. Map block: keep the map, frame it; dim it so it sits in the dark page. */
+#siteWrapper .sqs-block-map .sqs-block-content { border: 1px solid rgba(255, 255, 255, .1); }
+#siteWrapper .sqs-block-map .page-map { filter: brightness(.86) saturate(.85); }
+
+/* 11. Quote, line, summary, social link blocks. */
+#siteWrapper .sqs-block-quote blockquote { color: #efe9de; font-style: italic; }
+#siteWrapper .sqs-block-quote figcaption { color: #f44a6f; }
+#siteWrapper .sqs-block-horizontalrule hr { background-color: rgba(255, 255, 255, .12) !important; }
+#siteWrapper .summary-title a { color: #efe9de !important; }
+#siteWrapper .summary-metadata,
+#siteWrapper .summary-metadata * { color: rgba(231, 227, 234, .72) !important; }
+#siteWrapper .summary-excerpt,
+#siteWrapper .summary-excerpt p { color: rgba(231, 227, 234, .86) !important; }
+#siteWrapper .sqs-svg-icon--wrapper { color: #e7e3ea; }
+#siteWrapper .social-icons-style-border .sqs-svg-icon--wrapper { border: 1px solid rgba(231, 227, 234, .35); border-radius: 999px; }
+#siteWrapper .sqs-svg-icon--wrapper .sqs-use--icon { fill: #e7e3ea !important; }
+#siteWrapper .sqs-svg-icon--wrapper .sqs-use--mask { fill: transparent !important; }
+#siteWrapper .sqs-svg-icon--wrapper:hover { border-color: #e00b40; }
+
+/* 12. 404 and system pages. */
+#siteWrapper .system-page { max-width: 760px; margin: 0 auto; padding: clamp(112px, 14vh, 160px) 20px clamp(48px, 8vh, 110px) !important; color: rgba(231, 227, 234, .88); font-size: 18px; }
+#siteWrapper .system-page::before {
+  content: "Page not found"; display: block; margin-bottom: .45em; color: #efe9de;
+  font-family: Archivo, Arial, sans-serif; font-weight: 850; font-stretch: 125%; font-variation-settings: "wdth" 125;
+  text-transform: uppercase; letter-spacing: -.02em; line-height: .95; font-size: clamp(2.2rem, 9vw, 4.5rem);
+}
+#siteWrapper .system-page p:first-child { color: #efe9de; font-size: 20px; line-height: 1.5; }
+#siteWrapper .system-page ul { margin: 1em 0; padding-left: 1.2em; }
+#siteWrapper .system-page li::marker { color: #e00b40; }
+#siteWrapper .system-page a { color: #e7e3ea; text-decoration: underline; text-decoration-color: #e00b40; text-underline-offset: 3px; }
+#siteWrapper .system-page a:hover { color: #fff; }
+
+/* 13. Native footer (#footer-sections): the redesign footer's palette and type.
+   Hidden on pages that render the redesign's own footer. */
+body:has(#rise-home) #footer-sections,
+body:has(#rise-page) #footer-sections { display: none !important; }
+#footer-sections { border-top: 1px solid rgba(255, 255, 255, .08); background: #000; }
+#footer-sections .page-section,
+#footer-sections .section-background { background: #000 !important; }
+#footer-sections .page-section { min-height: 0 !important; }
+#footer-sections .page-section > .content-wrapper { min-height: 0 !important; padding-top: 2.5rem !important; padding-bottom: 2.5rem !important; }
+#footer-sections .sqs-html-content p { color: rgba(231, 227, 234, .75) !important; font-size: 14px; line-height: 1.7; }
+#footer-sections .sqs-html-content strong { color: rgba(231, 227, 234, .85); font-weight: 600; }
+#footer-sections .sqs-html-content a { color: rgba(231, 227, 234, .8) !important; text-decoration: none; }
+#footer-sections .sqs-html-content a:hover { color: #fff !important; }
+#footer-sections h1, #footer-sections h2, #footer-sections h3, #footer-sections h4 { color: #efe9de !important; }
+
+/* 14. Squarespace overlays: announcement bar (if re-enabled), promo popup, cookie banner. */
+.sqs-announcement-bar { background: #e00b40 !important; color: #fff !important; }
+.sqs-announcement-bar a,
+.sqs-announcement-bar-text * { color: #fff !important; }
+.sqs-popup-overlay .sqs-popup-overlay-content,
+.sqs-slide-container .sqs-slide { background: #151a1f !important; color: #e7e3ea !important; }
+.sqs-popup-overlay .sqs-popup-overlay-content h2,
+.sqs-popup-overlay .sqs-popup-overlay-content h3 { color: #efe9de !important; }
+.sqs-cookie-banner-v2 { background: #151a1f !important; color: #e7e3ea !important; border-top: 1px solid rgba(255, 255, 255, .1); }
+.sqs-cookie-banner-v2 a { color: #e7e3ea !important; text-decoration-color: #e00b40 !important; }
+.sqs-cookie-banner-v2-accept,
+.sqs-cookie-banner-v2-cta { border-radius: 999px !important; background: #e00b40 !important; color: #fff !important; }
+
+/* 15. Mobile: no sideways scroll from long words. */
+@media (max-width: 767px) {
+  /* The wide display cut is ~25% wider than Poppins; size by viewport so words like BAPTISM and
+     THANKFULNESS fit on one line instead of breaking mid-word. */
+  #siteWrapper .sqs-html-content h1 { font-size: clamp(1.9rem, 9.5vw, 3rem) !important; }
+  #siteWrapper .sqs-html-content h2 { font-size: clamp(1.6rem, 7.6vw, 2.4rem) !important; }
+  #siteWrapper .eventitem-title,
+  #siteWrapper .blog-item-title .entry-title { font-size: clamp(1.8rem, 7.8vw, 2.6rem) !important; }
+  #siteWrapper .blog-title { font-size: clamp(1.6rem, 7.6vw, 2.4rem) !important; }
+  #siteWrapper .sqs-html-content h1,
+  #siteWrapper .sqs-html-content h2,
+  #siteWrapper .eventitem-title,
+  #siteWrapper .blog-title { overflow-wrap: break-word; word-break: normal; hyphens: manual; }
+}
+
+/* 16. Round 4 (2026-11-25, the site admin): no timer to a service anywhere. The old 7.0 code block on /follow-jesus
+   (#widgetLink / #timerBox) is hidden; the site header's Watch pill carries "Streaming now" while a service streams. */
+#siteWrapper .widget-container:has(#timerBox) { display: none !important; }

@@ -1,0 +1,67 @@
+# /risekids, page system phase 3 (2026-11-26). Was build_page.py route "kids" (pages/_src/kids.html).
+# Build:   python -I pages/build_spec.py risekids
+# Lint:    python -I qa/lint_page.py risekids
+# Copy:    the live page's copy with the language audit's /risekids fixes (2026-11-25-language-audit.md): intro restored
+#          ("We have a high value for kids!", top-15 #12), check-in lead restored, the old "most exciting day" line and the
+#          old Preschool line. RISE Kids runs at all three Sunday services (section 15), so "Every Sunday, every
+#          service." stays, as the closing title.
+
+slug: risekids
+title: RISE Kids
+topic: kids
+
+sections:
+  - hero.text:
+      h1: RISE Kids
+      lead: >-
+        At RISE, we have a high value for kids! Our heart is to partner with your family to help your children thrive,
+        making church a highlight of their week.
+      buttons:
+        - {primary: Pre-register your kids, href: "https://risechurchtx2018.churchcenter.com/people/forms/1082815"}
+        - {ghost: RISE Kids on Instagram, href: "https://www.instagram.com/risekidstx/", icon: instagram}
+
+  - split:
+      tone: ink2
+      eyebrow: Safe, simple check-in
+      h2: Check-in
+      body: We know that nothing is as important as your child's security and safety.
+      bullets:
+        - "**First visit:** stop by the check-in desk. A team member will register your family and give you a matching security tag with a unique pick-up code."
+        - "**Save time:** pre-register online before you arrive."
+        - "**Every service:** age-appropriate Bible teaching, worship designed for kids, and small groups with leaders and friends. We strive to make church the most exciting day of their week!"
+      photo: rise-kids-check-in.jpg
+      side: left
+
+  - cards:
+      h2: Classes
+      cols: 3
+      items:
+        - {title: Early Childhood, meta: 6 weeks to 3 years, text: "Nurturing, secure care that lays the foundation for learning about God's love."}
+        - {title: Preschool, meta: 3 to 5 years, text: "Engaging Bible stories, crafts and worship tailored for foundational spiritual growth."}
+        - {title: Elementary, meta: Kindergarten to 5th grade, text: High-energy worship and small groups that build deep faith and strong friendships.}
+
+  - band:
+      tone: navy
+      h2: Parent + child dedication
+      body: >-
+        A celebration of the gift your child is, and your commitment to raise them to love and follow Jesus. The church
+        commits to support you along the way.
+      buttons:
+        - {light: Register for dedication, href: /events/parentchilddedication}
+
+  - faq:
+      h2: Questions parents ask
+      items:
+        - {q: "Does RISE Kids accommodate children with special needs?", a: "We welcome all children into our age-specific classrooms. We don't yet have a dedicated special needs ministry or separate classrooms, but our team will do our best to adapt so your child has a safe, fun and inclusive experience."}
+        - {q: "Can we fast-track our first check-in?", a: "Yes. Pre-register your family online before your visit and your first check-in will be quick."}
+        - {q: "You're a portable church. What are the classrooms like?", a: "We transform Pedrotti's Ranch every Sunday. Classrooms are secure, dedicated spaces divided by temporary walls into comfortable, age-appropriate rooms."}
+        - {q: "How do we stay connected during the week?", a: "Follow [RISE Kids on Instagram](https://www.instagram.com/risekidstx/), and see our family resources on the [Get Help page](/help#parenting)."}
+
+closing:
+  title: Every Sunday, every service
+  line: "RISE Kids is for 6 weeks old through 5th grade, at 8a, 9:30a & 11:15a at Pedrotti's Ranch. We can't wait to see you!"
+  buttons:
+    - {primary: Pre-register your kids, href: "https://risechurchtx2018.churchcenter.com/people/forms/1082815"}
+    - {ghost: Plan your visit, href: /planyourvisit}
+  photo: rise-kids-worship.jpg
+  visit_label: Sundays

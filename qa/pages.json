@@ -1,0 +1,24 @@
+{
+ "_doc": "Live pages the lint runs on (qa/lint_page.py --all), with the topic each page is about. The closing CTA photo must carry the page topic in assets/tags.json; the site-default closing (lobby hug, 'See you Sunday') is allowed only on topic 'sunday'. allow_repeat lists images the page repeats on purpose (reported as WARN, not FAIL). /forward: the church's own native campaign page shows its key art in the banner, the scripture banner and the campaign video poster on purpose (2026-11-26). Audit: ops/website-strategy/2026-11-25-page-system-audit.md.",
+ "pages": {
+  "home": {"url": "https://www.risechurchtx.com/", "topic": "sunday", "allow_repeat": ["mc+website.png", "witness-series-graphic-1920x1080.jpg", "art:witness-paintings"]},
+  "planyourvisit": {"url": "https://www.risechurchtx.com/planyourvisit", "topic": "sunday"},
+  "risekids": {"url": "https://www.risechurchtx.com/risekids", "topic": "kids"},
+  "youth": {"url": "https://www.risechurchtx.com/youth", "topic": "youth"},
+  "groups": {"url": "https://www.risechurchtx.com/groups", "topic": "groups"},
+  "next-steps": {"url": "https://www.risechurchtx.com/next-steps", "topic": "next-steps"},
+  "give": {"url": "https://www.risechurchtx.com/give", "topic": "give"},
+  "about": {"url": "https://www.risechurchtx.com/about", "topic": "about"},
+  "missions": {"url": "https://www.risechurchtx.com/missions", "topic": "missions"},
+  "help": {"url": "https://www.risechurchtx.com/help", "topic": "help"},
+  "contact": {"url": "https://www.risechurchtx.com/contact", "topic": "contact"},
+  "past-message-series": {"url": "https://www.risechurchtx.com/past-message-series", "topic": "sunday"},
+  "events": {"url": "https://www.risechurchtx.com/events", "topic": "events"},
+  "forward": {"url": "https://www.risechurchtx.com/forward", "topic": "forward", "allow_repeat": ["art:forward-2025-key", "photo:forward-raised-hands"]},
+  "new": {"url": "https://www.risechurchtx.com/new", "topic": "new"},
+  "making-change": {"url": "https://www.risechurchtx.com/making-change", "topic": "making-change"},
+  "witness": {"url": "https://www.risechurchtx.com/witness", "topic": "sunday"},
+  "series": {"url": "https://www.risechurchtx.com/series", "topic": "sunday"},
+  "christmas": {"url": "https://www.risechurchtx.com/christmas", "topic": "christmas-2026"}
+ }
+}

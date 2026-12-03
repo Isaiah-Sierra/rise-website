@@ -1,0 +1,73 @@
+# /give, page system phase 3 (2026-11-26). Was build_page.py route "give" (pages/_src/give.html).
+# Build:   python -I pages/build_spec.py give   (fails unless both Pushpay links are byte-identical)
+# Lint:    python -I qa/lint_page.py give
+# Copy:    the live page's copy with the language audit's /give fixes (2026-11-25-language-audit.md): "We believe you can't
+#          outgive God", the old generosity line restored (top-15 #11), the old tithing wording (#10 and the "For many"
+#          opening), FORWARD as a "spiritual journey to inspire us", CTA "Give to FORWARD" (same Pushpay link).
+# Closing: rise-worship.jpg (tagged give: tithing is worship, the old page's own words). Photo pick by the round 7 agent.
+
+slug: give
+title: Give
+topic: give
+
+sections:
+  - hero.text:
+      h1: Give
+      lead:
+        - >-
+          Our mission is funded by the generosity of people like you. We believe you can't outgive God, so when you're
+          trusting Him with your tithes and offerings we know He will bless the rest.
+        - >-
+          We think Christians should be the most generous people on earth, and there is no organization with more
+          potential to change the world than the local church.
+      buttons:
+        - {primary: Give online, href: "https://pushpay.com/g/risechurchtx"}
+
+  - cards:
+      tone: ink2
+      h2: More ways to give
+      cols: 3
+      items:
+        - {eyebrow: Text, title: "“GiveRise” to [(833) 755-5698](sms:8337555698)"}
+        - {eyebrow: Sundays, title: "At any service, 8a, 9:30a & 11:15a."}
+        - {eyebrow: Mail or drop off, title: "RISE Church office, 12274 Bandera Rd, Suite 109, Helotes, TX 78023"}
+
+  - band:
+      h2: What is tithing?
+      body:
+        - >-
+          A tithe, which just means “tenth,” is the first 10% of a person's income given back to the local church.
+          Tithing is taught throughout the entire Bible. When we tithe, we are expressing worship in a tangible way by
+          putting God first in our lives.
+        - >-
+          For many, bringing the first 10% of our income seems overwhelming. It doesn't matter how much or how little we
+          make. Tithing is about training our heart to trust God at His Word. Not sure where to start? The
+          [Making Change](/making-change) series has a free kit for every step.
+      quote: >-
+        “Bring the whole tithe into the storehouse, that there may be food in my house. Test me in this,” says the Lord
+        Almighty, “and see if I will not throw open the floodgates of heaven and pour out so much blessing that there will
+        not be room enough to store it.”
+      cite: Malachi 3:10 (NIV)
+
+  - band:
+      tone: crimson
+      id: forward
+      h2: FORWARD
+      body:
+        - >-
+          FORWARD is a three-year, church-wide spiritual journey to inspire us to live and give beyond ourselves.
+          Together we're contributing toward land in Helotes for our first permanent church home.
+        - The FORWARD Offering is Sunday, December 6.
+        - "Get updates by texting “Forward” to [210-756-4100](sms:2107564100)."
+      buttons:
+        - {light: Give to FORWARD, href: "https://pushpay.com/c/eeb5dc50f63743498ce7352361caac47/N32MT7AXP0FKn6KndVoZ9A"}
+        - {ghost: Learn about FORWARD, href: /forward}
+
+closing:
+  title: Thank you for giving
+  line: "Our mission and vision is directly funded by the generosity of people like you. We can't wait to see you!"
+  buttons:
+    - {primary: Give online, href: "https://pushpay.com/g/risechurchtx"}
+    - {ghost: Plan your visit, href: /planyourvisit}
+  photo: rise-worship.jpg
+  visit_label: Sundays

@@ -1,0 +1,124 @@
+# /help, page system phase 3 (2026-11-26).
+# Build:   python -I pages/build_spec.py help
+# Lint:    python -I qa/lint_page.py help
+# Copy:    the live page's copy, with the language audit's /help fixes (ops/website-strategy/2026-11-25-language-audit.md):
+#          intro (top 15 #15), crisis block keeps the 911/988 facts and ends "We would be honored to talk with you.",
+#          pastor / prayer / grief / counselor / parenting cards restored from the old /help and /steps pages,
+#          "Finances" for the money card. Every link, tel and form is the live one.
+# Anchors: card ids match the live page (/risekids links /help#parenting).
+# Closing: The phase 3 pick for help: rise-prayer-before-serving.jpg (tagged help).
+
+slug: help
+title: Get Help
+topic: help
+
+sections:
+  - hero.text:
+      eyebrow: You are not alone
+      h1: Get help
+      lead: >-
+        It's OK to not be OK, but it's not OK to stay that way. Life gets hard. Whatever you're walking through, we've
+        got people and resources ready to help.
+      buttons:
+        - {primary: Talk to a pastor, href: "https://risechurchtx2018.churchcenter.com/people/forms/938765"}
+        - {ghost: Request prayer, href: "https://forms.gle/z11UDhKyPA4Kg9wf7"}
+
+  - band:
+      tone: crimson
+      id: urgent
+      eyebrow: In a crisis
+      h2: Need help right now?
+      body: >-
+        We're glad you're here, and you don't have to carry this alone. If you are in danger right now, call 911. You can
+        call or text 988 any time, day or night, to talk with someone at the Suicide & Crisis Lifeline. We would be
+        honored to talk with you.
+      actions:
+        - {text: Call 911, href: "tel:911"}
+        - {text: Call or text 988, href: "tel:988"}
+        - {text: Chat with 988, href: "https://988lifeline.org/chat/"}
+        - {text: Talk to a pastor, href: "https://risechurchtx2018.churchcenter.com/people/forms/938765"}
+        - {text: Call the church office, href: "tel:210-310-3057"}
+
+  - cards:
+      h2: "I need…"
+      cols: 2
+      items:
+        - id: talk
+          title: I want to talk to a pastor
+          text: Submit a help request and let us know how we can support you.
+          links:
+            - {text: Send a help request, href: "https://risechurchtx2018.churchcenter.com/people/forms/938765"}
+        - id: prayer
+          title: Please pray for me
+          text: We would be honored to pray with you. Tell us how we can stand in agreement with you during this season.
+          links:
+            - {text: Send a prayer request, href: "https://forms.gle/z11UDhKyPA4Kg9wf7"}
+        - id: marriage
+          title: Our marriage needs help
+          text: Every marriage goes through hard seasons. You don't have to figure it out alone.
+          links:
+            - {text: Ask for marriage mentorship, href: "https://risechurchtx2018.churchcenter.com/people/forms/1205485"}
+            - {text: "Join a Re|engage group", href: /groups, line: "For married couples: communicate well, resolve conflict, grow closer."}
+          more:
+            summary: Helpful reads
+            links:
+              - {text: "The 5 Love Languages, Gary Chapman", href: "https://www.amazon.com/Love-Languages-Secret-that-Lasts/dp/080241270X/"}
+              - {text: "The Meaning of Marriage, Tim Keller", href: "https://www.amazon.com/Meaning-Marriage-Facing-Complexities-Commitment/dp/1594631875"}
+        - id: premarital
+          title: We're getting married
+          text: Ready to take the next step? Begin your pre-marital journey with us.
+          links:
+            - {text: Start the pre-marital process, href: "https://risechurchtx2018.churchcenter.com/people/forms/332159"}
+        - id: grief
+          title: I'm grieving
+          text: You don't have to figure it out alone. Find a GriefShare group near you, or get daily support with Pocket Grief Coach.
+          links:
+            - {text: Find a GriefShare group, href: "https://www.griefshare.org/findagroup"}
+            - {text: Pocket Grief Coach, href: "https://transformations-cc.com/sign-up-grief-support/", line: Use code RISE1.}
+        - id: counseling
+          title: I'm looking for a counselor
+          text: >-
+            Your mental health matters to us. If you're feeling anxious, overwhelmed, or just not like yourself, you're
+            not alone. Our list of local counselors is a place to start.
+          links:
+            - {text: Local counselor list (PDF), href: "https://www.risechurchtx.com/s/counseling_referrals-2021.pdf", line: "From 2021, list being updated. Call ahead to check availability."}
+            - {text: Talk to a pastor first, href: "https://risechurchtx2018.churchcenter.com/people/forms/938765"}
+          more:
+            summary: Helpful reads
+            links:
+              - {text: "Winning the War in Your Mind, Craig Groeschel", href: "https://www.amazon.com/Winning-War-Your-Mind-Thinking/dp/0310362725"}
+              - {text: "Switch On Your Brain, Dr. Caroline Leaf", href: "https://www.amazon.com/Switch-Your-Brain-Happiness-Thinking/dp/0801018390/"}
+              - {text: "Out of the Cave, Chris Hodges", href: "https://www.amazon.com/Out-Cave-Stepping-Depression-Darkens/dp/1400221250"}
+        - id: parenting
+          title: I'm raising kids
+          text: >-
+            Raising kids is one of the most rewarding and most exhausting things you'll ever do. You don't have to have it
+            all figured out. We're glad to walk alongside you.
+          links:
+            - {text: Parent + child dedication, href: /events/parentchilddedication}
+          more:
+            summary: Books and free resources
+            links:
+              - {text: "Seen: Despair and Anxiety in Kids and Teenagers", href: "https://www.amazon.com/Seen-Despair-Anxiety-Teenagers-Connection/dp/163570104X"}
+              - {text: "The Power of a Praying Parent, Stormie Omartian", href: "https://www.amazon.com/Power-Praying%C2%AE-Parent-Stormie-Omartian/dp/0736957677/"}
+              - {text: "Parenting Generation Screen, Jonathan McKee", href: "https://www.amazon.com/dp/1646070259"}
+              - {text: "Raising Emotionally Strong Boys, David Thomas", href: "https://www.amazon.com/dp/0764239988"}
+              - {text: "Raising Worry-Free Girls, Sissy Goff", href: "https://www.amazon.com/dp/0764233408"}
+              - {text: Parent Cue blog (free), href: "https://theparentcue.org/blog/"}
+              - {text: Bible App for Kids (free), href: "https://bibleappforkids.com/"}
+        - id: money
+          title: Finances
+          text: Learn how to walk in financial freedom and steward your finances God's way.
+          links:
+            - {text: Find a Financial Peace group, href: /groups}
+      note: >-
+        **Not sure where to start?** Call the church office at [210-310-3057](tel:210-310-3057), Monday to Thursday,
+        9a-4p. We'll point you to the right person.
+
+closing:
+  title: You don't have to figure it out alone
+  line: "Sundays at 8a, 9:30a & 11:15a at Pedrotti's Ranch, Helotes. We can't wait to see you!"
+  buttons:
+    - {primary: Talk to a pastor, href: "https://risechurchtx2018.churchcenter.com/people/forms/938765"}
+    - {ghost: Plan your visit, href: /planyourvisit}
+  photo: rise-prayer-before-serving.jpg

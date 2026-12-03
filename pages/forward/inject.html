@@ -1,0 +1,14 @@
+<!-- rise-native forward: source ops/website-strategy/squarespace/pages/forward/inject.html (round 3, O7).
+/forward is the old 7.0 FORWARD campaign page, live as a NATIVE 7.1 page and themed site-wide by site/native-theme.css.
+Two of its sections were image banners whose images were lost in the 7.1 conversion (backgroundImageId null), so the
+page opened on ~800px of empty dark space. This puts the original artwork back (same Squarespace-hosted files as the
+7.0 page, backup pages/forward/index.html): the "Forward" series banner on top and the Philippians 3:13-14 slide lower
+down, each at its own 5001x2626 ratio. Natively: Edit page > each banner section > Background > image; then delete this. -->
+<style>
+section[data-section-id="6b0664258e6eb86fbbc94060"], section[data-section-id="6b0664268e6eb86fbbc94638"] { min-height: 0 !important; }
+section[data-section-id="6b0664258e6eb86fbbc94060"] .content-wrapper, section[data-section-id="6b0664268e6eb86fbbc94638"] .content-wrapper {
+  min-height: 0 !important; padding: 0 !important; aspect-ratio: 5001 / 2626; }
+section[data-section-id="6b0664258e6eb86fbbc94060"] .section-background { background: #fff url("https://images.squarespace-cdn.com/content/v1/586c2259579fb3ccd8b5cd4a/1721432047578-RC55O4UO8TRA24TU5587/forward_series-gen_facebook-slide.png?format=2500w") center / cover no-repeat !important; }
+section[data-section-id="6b0664268e6eb86fbbc94638"] .section-background { background: #fff url("https://images.squarespace-cdn.com/content/v1/586c2259579fb3ccd8b5cd4a/1721431820347-LSXQWXJL5WM9HKLYMUIS/RiseWeb-Forward-2.png?format=2500w") center / cover no-repeat !important; }
+section[data-section-id="6b0664258e6eb86fbbc94060"] .content, section[data-section-id="6b0664268e6eb86fbbc94638"] .content { display: none; }
+</style>

@@ -1,0 +1,243 @@
+# /series, Series & resources (page system, 2026-11-29). Decision: one archive page for every series and the resources
+# made for it, 2025 on ("that's most current"), instead of a page per series (the old site had 95).
+# Build:   python -I pages/build_spec.py series
+# Lint:    python -I qa/lint_page.py series
+# Sources: notes and downloads = the old 7.0 series pages (backup pages/<slug>/index.html, round 2026-11-24): YouVersion
+#          message notes per week (bible.com/events, checked live 2026-11-29) and /s/ files (all 200 on 2026-11-29).
+#          Playlists = series-playlists.json (the Watch page's). Order = newest message first (sermons.json).
+#          No month ranges: the only dates are YouTube upload dates, so the year heading carries the date.
+#          No card art: YouTube thumbnails show the speaker (Decision: never show who's preaching); add series art per card
+#          once the creative team supplies it. Making Change's downloads have readable names (the old link text was internal).
+# Add a series: a new card at the top of its year (title, links: Watch the series + any downloads, more: notes/downloads).
+slug: series
+title: Series & resources
+topic: sunday
+photos: photo-urls.json
+
+sections:
+  - hero.text:
+      eyebrow: Series & resources
+      h1: Every series
+      lead: Missed a series, or want to go back to one that stuck with you? Watch it again and grab the notes and downloads that go with it.
+      links:
+        - {text: "2026", href: "#y2026"}
+        - {text: "2025", href: "#y2025"}
+
+  - feature:
+      id: current
+      tone: ink2
+      eyebrow: Current series
+      h2: WITNESS
+      body: "Christmas from where they stood. Sundays, Nov 29 to Dec 20."
+      buttons:
+        - {primary: See the series, href: /witness}
+      art: witness-series-graphic-1920x1080.jpg
+      art_href: /witness
+
+
+  - cards:
+      id: y2026
+      tone: ink
+      eyebrow: "2026"
+      h2: This year
+      cols: 3
+      items:
+        - title: "Making Change"
+          links:
+            - {text: "Series page", href: "/making-change"}
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLUH5DPvRuZw0"}
+            - {text: "Sermon resource videos", href: "https://www.youtube.com/playlist?list=PLZl3hwASo0B8"}
+          more:
+            summary: "Downloads (10)"
+            links:
+              - {text: "Where am I? Giving journey check (PDF)", href: "https://www.risechurchtx.com/s/Where-Am-I_Giving-Journey-Check.pdf"}
+              - {text: "Step 1: Start giving kit (PDF)", href: "https://www.risechurchtx.com/s/Step-1_Start-Giving-Kit.pdf"}
+              - {text: "Step 2: 90-day tithe test (PDF)", href: "https://www.risechurchtx.com/s/Step-2_90-Day-Tithe-Test.pdf"}
+              - {text: "Step 3: Over and above kit (PDF)", href: "https://www.risechurchtx.com/s/Step-3_Over-and-Above-Kit.pdf"}
+              - {text: "Step 4: Legacy kit (PDF)", href: "https://www.risechurchtx.com/s/Step-4_Legacy-Kit.pdf"}
+              - {text: "Money workbook (Excel)", href: "https://www.risechurchtx.com/s/Making-Change_Money-Workbook.xlsx"}
+              - {text: "Three jars family kit (PDF)", href: "https://www.risechurchtx.com/s/Three-Jars-Family-Kit.pdf"}
+              - {text: "Week 1 family page: It all belongs to God (PDF)", href: "https://www.risechurchtx.com/s/Week-1_Family-Page_It-All-Belongs-to-God.pdf"}
+              - {text: "Week 2 family page: God comes first (PDF)", href: "https://www.risechurchtx.com/s/Week-2_Family-Page_God-Comes-First.pdf"}
+              - {text: "Week 3 family page: Everyone has something to give (PDF)", href: "https://www.risechurchtx.com/s/Week-3_Family-Page_Everyone-Has-Something-to-Give.pdf"}
+        - title: "QUIET gODS"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLBBoKlYchNn8"}
+          more:
+            summary: "Message notes (3)"
+            links:
+              - {text: "Week 1 notes", href: "https://www.bible.com/events/49677633"}
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49679024"}
+              - {text: "Week 3 notes", href: "https://www.bible.com/events/49684193"}
+        - title: "What Makes Jesus Mad?"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLEJBSKzgEeps"}
+          more:
+            summary: "Message notes (3)"
+            links:
+              - {text: "Week 1 notes", href: "https://www.bible.com/events/49660959"}
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49665743"}
+              - {text: "Week 3 notes", href: "https://www.bible.com/events/49668145"}
+        - title: "Giants"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLIIwdSLFxEQI"}
+          more:
+            summary: "Message notes (2)"
+            links:
+              - {text: "Week 1 notes", href: "https://www.bible.com/events/49643359"}
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49648135"}
+        - title: "Blessed"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLjEbXFBA4PNsJggtiSphPkUMualpwMh-X"}
+          more:
+            summary: "Message notes (7)"
+            links:
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49610229"}
+              - {text: "Week 3 notes", href: "https://www.bible.com/events/49613540"}
+              - {text: "Week 4 notes", href: "https://www.bible.com/events/49616669"}
+              - {text: "Week 5 notes", href: "https://www.bible.com/events/49619917"}
+              - {text: "Week 6 notes", href: "https://www.bible.com/events/49622959"}
+              - {text: "Week 7 notes", href: "https://www.bible.com/events/49626146"}
+              - {text: "Week 8 notes", href: "https://www.bible.com/events/49629133"}
+        - title: "Love Songs"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLjEbXFBA4PNu6gaismRpNqzD_qX9ngAgh"}
+          more:
+            summary: "Message notes (4)"
+            links:
+              - {text: "Week 1 notes", href: "https://www.bible.com/events/49593369"}
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49596647"}
+              - {text: "Week 3 notes", href: "https://www.bible.com/events/49600073"}
+              - {text: "Week 4 notes", href: "https://www.bible.com/events/49602927"}
+        - title: "Life on Purpose"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLjEbXFBA4PNtoUGxOJ4C3j8rthyBGKzrl"}
+            - {text: "Week 4 resource: Align our attitude and thoughts (PDF)", href: "https://www.risechurchtx.com/s/Align-our-attitude-and-thoughts_-Life-on-Purpose-Wk-4.pdf"}
+          more:
+            summary: "Message notes (7)"
+            links:
+              - {text: "Week 1 notes", href: "https://www.bible.com/events/49565432"}
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49568572"}
+              - {text: "Week 3 notes", href: "https://www.bible.com/events/49572480"}
+              - {text: "Week 4 notes", href: "https://www.bible.com/events/49575406"}
+              - {text: "Week 5 notes", href: "https://www.bible.com/events/49579935"}
+              - {text: "Week 6 notes", href: "https://www.bible.com/events/49582192"}
+              - {text: "Week 7 notes", href: "https://www.bible.com/events/49585920"}
+        - title: "The God You Thought You Knew"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLjEbXFBA4PNuDJVYr-CkvDRczpE1TI5gz"}
+          more:
+            summary: "Message notes (4)"
+            links:
+              - {text: "Week 1 notes", href: "https://www.bible.com/events/49549086"}
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49552350"}
+              - {text: "Week 3 notes", href: "https://www.bible.com/events/49555730"}
+              - {text: "Week 4 notes", href: "https://www.bible.com/events/49557935"}
+
+  - cards:
+      id: y2025
+      tone: ink2
+      eyebrow: "2025"
+      h2: Last year
+      cols: 3
+      items:
+        - title: "Arrival"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLjEbXFBA4PNv_Gptp0j-LbhxPxXASYMGi"}
+          more:
+            summary: "Message notes (3)"
+            links:
+              - {text: "Week 1 notes", href: "https://www.bible.com/events/49532784"}
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49536853"}
+              - {text: "Week 3 notes", href: "https://www.bible.com/events/49539618"}
+        - title: "Phobia"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLjEbXFBA4PNtcPZ_Uo2XtHbhW50KUUp_3"}
+          more:
+            summary: "Message notes (4)"
+            links:
+              - {text: "Week 1 notes", href: "https://www.bible.com/events/49512443"}
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49512470"}
+              - {text: "Week 3 notes", href: "https://www.bible.com/events/49518801"}
+              - {text: "Week 4 notes", href: "https://www.bible.com/events/49522597"}
+        - title: "Worth It"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLjEbXFBA4PNt1G3_kFWyortJnQfTpnZ1c"}
+          more:
+            summary: "Message notes (3)"
+            links:
+              - {text: "Week 1 notes", href: "https://www.bible.com/events/49502512"}
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49506090"}
+              - {text: "Week 3 notes", href: "https://www.bible.com/events/49508173"}
+        - title: "Extra Grace Required"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLjEbXFBA4PNtT15yYS7dzuJmOe_uhf166"}
+        - title: "Jesus Is the Greatest"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLjEbXFBA4PNsJPHi5PRT282oEf53uuN1v"}
+          more:
+            summary: "Message notes (4)"
+            links:
+              - {text: "Week 1 notes", href: "https://www.bible.com/events/49472303"}
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49475587"}
+              - {text: "Week 3 notes", href: "https://www.bible.com/events/49478517"}
+              - {text: "Week 4 notes", href: "https://www.bible.com/events/49482307"}
+        - title: "Lessons of a King"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLjEbXFBA4PNtPXq8p7LCIMvEkVL0rGUeu"}
+          more:
+            summary: "Message notes (5)"
+            links:
+              - {text: "Week 1 notes", href: "https://www.bible.com/events/49443161"}
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49446536"}
+              - {text: "Week 3 notes", href: "https://www.bible.com/events/49450098"}
+              - {text: "Week 4 notes", href: "https://www.bible.com/events/49452885"}
+              - {text: "Week 5 notes", href: "https://www.bible.com/events/49456293"}
+        - title: "Can I Ask You Something?"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLjEbXFBA4PNv-t6V9ElBBViEcvTheOSL8"}
+            - {text: "Hot Seat videos", href: "https://www.youtube.com/playlist?list=PLjEbXFBA4PNt8LA4wP0JL9goIT4-iHTcX"}
+          more:
+            summary: "Message notes (4)"
+            links:
+              - {text: "Week 1 notes", href: "https://www.bible.com/events/49427122"}
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49429930"}
+              - {text: "Week 3 notes", href: "https://www.bible.com/events/49433346"}
+              - {text: "Week 4 notes", href: "https://www.bible.com/events/49436362"}
+        - title: "Friend of Sinners"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLjEbXFBA4PNthp8UX0BemKxem3NX7NaAv"}
+          more:
+            summary: "Message notes (2)"
+            links:
+              - {text: "Week 1 notes", href: "https://www.bible.com/events/49412947"}
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49416117"}
+        - title: "Hearing God"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLjEbXFBA4PNtYqiTut-ICGls0AEWEUH-P"}
+          more:
+            summary: "Message notes (6)"
+            links:
+              - {text: "Week 1 notes", href: "https://www.bible.com/events/49392027"}
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49394997"}
+              - {text: "Week 3 notes", href: "https://www.bible.com/events/49398364"}
+              - {text: "Week 4 notes", href: "https://www.bible.com/events/49402695"}
+              - {text: "Week 5 notes", href: "https://www.bible.com/events/49405702"}
+              - {text: "Week 6 notes", href: "https://www.bible.com/events/49408970"}
+        - title: "Game Plan"
+          links:
+            - {text: "Watch the series", href: "https://www.youtube.com/playlist?list=PLjEbXFBA4PNtTe5IryLJYNAivlbLwmGFM"}
+          more:
+            summary: "Message notes (3)"
+            links:
+              - {text: "Week 1 notes", href: "https://www.bible.com/events/49375009"}
+              - {text: "Week 2 notes", href: "https://www.bible.com/events/49378160"}
+              - {text: "Week 3 notes", href: "https://www.bible.com/events/49381829"}
+
+closing:
+  title: See you Sunday
+  line: "Sundays at 8a, 9:30a & 11:15a at Pedrotti's Ranch, Helotes. We can't wait to see you!"
+  buttons:
+    - {primary: Plan your visit, href: /planyourvisit}
+    - {ghost: Watch the latest message, href: /past-message-series}
+  photo: rise-lobby-hug.jpg

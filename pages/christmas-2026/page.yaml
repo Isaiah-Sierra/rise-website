@@ -1,0 +1,103 @@
+# Christmas Eve 2026, the first page built from a spec (page system phase 2, 2026-11-25).
+# Build:   python -I pages/build_spec.py christmas-2026
+# Lint:    python -I qa/lint_page.py christmas
+# Layout:  7 Hills /christmas (the reviewer's model) + the reference-church points: the key art full-bleed with the text under it,
+#          one ticket-style when/where card, tones alternating section by section, text-a-friend near the end.
+# Art:     the creative director's final "Christmas Eve / Come and see." art (creative team, email 2026-11-25), graphics/sydney/.
+#          Theme "nativity" takes its palette. The WITNESS kit (graphics/witness-*) is retired from the page, kept in the repo.
+# Copy:    the language audit's Christmas lines (ops/website-strategy/2026-11-25-language-audit.md), word for word.
+
+# SERVICE TIMES: the one value to change. Times confirmed by the creative director's art 2026-11-25 (3p, 4:15 & 5:30 on the graphic).
+# Used in the ticket, the FAQ, the closing and the text-a-friend message ({times} = "3p, 4:15p & 5:30p").
+times: &times [3p, 4:15p, 5:30p]
+
+slug: christmas
+title: Christmas Eve at RISE
+topic: christmas-2026
+theme: nativity
+noindex: false                                    # public 2026-12-01 (site admin)
+photos: photo-urls.json
+
+sections:
+  - hero.keyart:
+      art: sydney-christmas-eve-come-and-see-1920x1080.jpg   # the art carries the title; the H1 is visually hidden
+      h1: Christmas Eve at RISE
+      eyebrow: Come and see.
+      lead: >-
+        Join us for our Christmas Eve Celebration! Each service includes inspiring music, an uplifting message from
+        Pastor Aaron, Christmas-themed photo ops, and a special candlelight moment for the entire family.
+      buttons:
+        - {primary: Plan your visit, href: /planyourvisit}
+
+  - ticket:
+      tone: parchment
+      label: Christmas Eve
+      date: Thursday, Dec 24
+      times: *times
+      place: Pedrotti's Ranch
+      address: 13715 FM 1560 N, Helotes, TX 78023
+      comment: times confirmed by the creative director's art 2026-11-25
+
+  - list:
+      tone: dusk
+      h2: What to expect
+      items:
+        - {title: Inspiring music, text: "Christmas carols and worship, the same great music at every service."}
+        - {title: An uplifting message from Pastor Aaron, text: Come celebrate the birth of our Savior.}
+        - {title: Christmas-themed photo ops, text: For the entire family.}
+        - {title: A special candlelight moment, text: Our ushers help you light your candle while we sing carols like Silent Night.}
+        - {title: For the entire family, text: A family-friendly service for all ages. Each service is completely free.}
+
+  - split.portrait:
+      eyebrow: Christmas Eve at RISE
+      h2: A special candlelight moment
+      body: >-
+        During this special moment in service, our ushers help you light the candle you received on your way in, while
+        we sing popular Christmas carols, like Silent Night. As a family, this is a moment to remember the nativity story,
+        the birth of Jesus, and God's love for us.
+      photo: rise-xmas25-074-candlelight-crowd.jpg        # 2:3 in the 3:4 portrait slot = 11% crop
+      side: left
+
+  - gallery:
+      tone: parchment
+      h2: Last Christmas Eve
+      lead: Photos from Christmas Eve 2025 at RISE.
+      photos:                                             # all 3:2 (058 is 1.68, 10% crop); none used elsewhere
+        - rise-xmas25-142-worship-congregation.jpg
+        - rise-xmas25-063-message-fireside.jpg
+        - rise-xmas25-058-strings-stage.jpg
+        - rise-xmas25-207-worship-silhouettes.jpg
+        - rise-xmas25-089-couple-tree.jpg
+
+  - faq:
+      tone: night
+      h2: Questions
+      items:
+        - {q: "Are there services on Christmas Eve?", a: "Yes, we have several service times on Christmas Eve, Thursday, December 24: {times}, at Pedrotti's Ranch, 13715 FM 1560 N in Helotes."}
+        - {q: "Do I need to register?", a: You do not need to register to attend our Christmas services. Each service is completely free.}
+        - {q: "Are all the services the same?", a: "Yes, all of our Christmas Candlelight services will feature the same great music, worship, message, and more."}
+        - {q: "Is childcare provided?", a: "No, for our Christmas Eve services we've created a family-friendly service for all ages."}
+        - {q: "What can I expect in the candlelight moment?", a: "During this special moment in service, our ushers will help you light the candle you received on your way in, while we sing popular Christmas carols, like Silent Night."}
+
+  - invite:
+      tone: dusk
+      h2: Invite your friends and family
+      body: Save the image below to invite your friends and family. It won't be the same without you!
+      message: >-
+        Hey! Join me for Christmas Eve at RISE Church on Thursday, Dec 24. Services are at {times} at Pedrotti's Ranch
+        in Helotes. It won't be the same without you! {url}
+      graphics:
+        - {file: sydney-christmas-eve-come-and-see-times-1920x1080.jpg, label: "Download graphic (1920x1080)"}
+
+closing:                                                  # "New to RISE?" merged in here (audit C12)
+  title: See you Christmas Eve
+  line: "Thursday, Dec 24 at {times}, Pedrotti's Ranch, Helotes. We can't wait to see you!"
+  note: >-
+    New to RISE Church? That's great! We know it can be difficult trying a new place out for Christmas. We'd like to do
+    everything we can to get you the answers you're looking for. Our Plan Your Visit page covers parking and what a
+    service is normally like.
+  buttons:
+    - {primary: Plan your visit, href: /planyourvisit}
+    - {ghost: Meet Pastor Aaron, href: /about}
+  photo: rise-xmas25-154-worship-room.jpg                 # the reviewer 2026-11-27: not the pastor's family photo
+  visit_label: Sundays                                    # audit C14: the footer's weekly times read as Sundays, not Christmas Eve

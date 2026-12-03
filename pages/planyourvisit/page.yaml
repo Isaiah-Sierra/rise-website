@@ -1,0 +1,59 @@
+# /planyourvisit, page system phase 3 (2026-11-26). Replaces build_page.py's sage copy of _src/visit.html.
+# Build:   python -I pages/build_spec.py planyourvisit
+# Lint:    python -I qa/lint_page.py planyourvisit
+# Copy:    the live page's copy with the language audit's visit fixes (ops/website-strategy/2026-11-25-language-audit.md):
+#          "We can't wait to meet you!", the service and kids lines restored from the old /planyourvisit page, the RISE
+#          Youth purpose line, and two old FAQ answers (what to wear, music). RISE Kids at every service is confirmed
+#          (spec section 15).
+# Photos:  hero rise-new-here-desk.jpg (3:2 slot; rise-serve.jpg is portrait and is dropped); closing the lobby hug
+#          (topic sunday).
+
+slug: planyourvisit
+title: Plan Your Visit
+topic: sunday
+
+sections:
+  - hero.photo:
+      eyebrow: Sundays at Pedrotti's Ranch
+      h1: Plan your visit
+      lead: "We can't wait to meet you! Here is everything you need for your first Sunday."
+      buttons:
+        - {primary: "Tell us you're coming", href: "https://risechurchtx2018.churchcenter.com/people/forms/1082815"}
+        - {ghost: Get directions, href: maps}
+      photo: rise-new-here-desk.jpg
+
+  - facts:
+      tone: ink2
+      items:
+        - label: Sundays
+          value: "8a, 9:30a & 11:15a"
+        - label: Location
+          value: "Pedrotti's Ranch"
+          style: place
+          line: 13715 FM 1560 N, Helotes, TX 78023
+          link: {text: Open in Maps, href: maps}
+
+  - list:
+      h2: What to expect
+      items:
+        - {title: The service, text: "We hope you feel instantly comfortable! The service runs just over an hour, with heartfelt worship and a practical, biblical message from our Senior Pastor, Pastor Aaron."}
+        - {title: Where we meet, text: "Every Sunday our serve team transforms Pedrotti's Ranch into a place to gather as a spiritual family."}
+        - {title: Parking, text: "First time? Turn your flashers on when you arrive, and a parking lot attendant will guide you to a close spot reserved for first-time guests. Come a few minutes early to grab coffee and check in your kids."}
+        - {title: Your kids, text: "We have a high value for kids! Your children (6 weeks to 5th grade) will experience a safe, secure, and fun kids ministry they won't want to leave. [RISE Kids](/risekids) runs during every service, with secure check-in and matching pick-up tags."}
+        - {title: Students, text: "[RISE Youth](/youth) is where students (6th to 12th grade) encounter God, connect with great friends, and grow in their faith. Sunday nights, check-in 4:30p, service 5p-6:30p."}
+      note: "Questions before Sunday? Call [210-310-3057](tel:210-310-3057) or [send us a message](/contact)."
+
+  - faq:
+      tone: ink2
+      h2: Questions
+      items:
+        - {q: "What should I wear?", a: "Dress how you feel is most comfortable. We are more concerned with meeting you than with what you wear."}
+        - {q: "What kind of music can I expect?", a: "Our worship team leads heartfelt music with a fresh, modern take on worship."}
+
+closing:
+  title: See you Sunday
+  line: "Sundays at 8a, 9:30a & 11:15a at Pedrotti's Ranch, Helotes. We can't wait to see you!"
+  buttons:
+    - {primary: Take your next step, href: /next-steps}
+    - {ghost: Watch online, href: /past-message-series}
+  photo: rise-lobby-hug.jpg

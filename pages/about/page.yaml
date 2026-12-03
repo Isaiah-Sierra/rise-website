@@ -1,0 +1,203 @@
+# /about, page system phase 3 (2026-11-26). Replaces build_page.py's sage copy of _src/about.html.
+# Build:   python -I pages/build_spec.py about
+# Lint:    python -I qa/lint_page.py about
+# Copy:    the live page's copy with the language audit's about fixes (ops/website-strategy/2026-11-25-language-audit.md):
+#          "Reaching People. Building Lives.", "RISE up" / "As we RISE", the old section names (Core Values, Story of
+#          RISE, Our Beliefs), the kids and member lines. RISE Kids at every service is confirmed (spec section 15).
+# Photos:  hero rise-room-rise-stage.jpg (3:2, 0% crop); values row rise-rise-team.jpg + rise-new-family-dinner.jpg;
+#          pastor rise-grijalva-family.jpg; closing rise-next-steps-class.jpg (moved from the values row).
+
+slug: about
+title: About RISE
+topic: about
+
+sections:
+  - hero.photo:
+      h1: About RISE
+      lead: "A spiritual family in Helotes, Texas. Sundays at 8a, 9:30a & 11:15a at Pedrotti's Ranch."
+      buttons:
+        - {primary: Plan your visit, href: /planyourvisit}
+      links:
+        - {text: Values, href: "#values"}
+        - {text: Our story, href: "#story"}
+        - {text: Beliefs, href: "#beliefs"}
+        - {text: Our pastor, href: "#pastor"}
+      photo: rise-room-rise-stage.jpg
+
+  - band:
+      tone: crimson
+      h2: Reaching People. Building Lives.
+      body: >-
+        Our church desires to develop people who love God and give them every possibility to RISE up in their own
+        communities, neighborhoods, and personal worlds so that the light of Jesus is carried to the ends of the earth.
+
+  - cards:
+      id: values
+      tone: ink2
+      eyebrow: Our values
+      h2: Core Values
+      cols: 3
+      items:
+        - eyebrow: We make room at the table.
+          title: Spiritual Family
+          text: >-
+            The Bible makes it clear that God builds through family, both natural and spiritual. God has called all
+            believers to be a part of a healthy spiritual family. God Himself sets the lonely in families (Psalm 68:6).
+            God has never been about building a religion, a philosophy, or a movement, He's building a family.
+        - eyebrow: We hold nothing back.
+          title: Generosity
+          text: >-
+            We value the biblical principle of giving our first fruits to God and believe that generosity transforms
+            our lives as Christ followers. When we give, we affirm our commitment to the ongoing mission of RISE Church:
+            reaching people and building lives.
+        - eyebrow: We grow together.
+          title: Development
+          text: >-
+            We value a lifestyle of worship that leads to the ongoing process of development in the life of every
+            believer. We're all works in progress. We're not who we once were, and we're not yet who we will become.
+        - eyebrow: We turn it all the way up.
+          title: Urgency
+          text: >-
+            We understand the weight of what God has called us to. We set aside things that distract us and move with
+            purpose to bring the gospel to our world. We act with intentionality and develop resilience because we
+            understand our calling is to God. The mission gives us clarity and focus.
+        - eyebrow: We honor up, down, and all around.
+          title: Honor
+          text: >-
+            Honor is God's idea. To honor is to show we value. Throughout the scriptures we are taught how to honor God
+            and His people. The Bible makes it clear that when we honor people, we honor God. Honor starts with the
+            heart and moves out to our words and actions.
+        - eyebrow: We keep it real.
+          title: Authenticity
+          text: >-
+            It's OK to not be OK but it's not OK to stay that way. We don't pretend to be something we aren't to
+            impress people. We are real people with real problems serving a real God who offers real solutions.
+      photos:
+        - {photo: rise-rise-team.jpg, caption: Team Members on a Sunday}
+        - {photo: rise-new-family-dinner.jpg, caption: New Family Dinner}
+
+  - band:
+      id: story
+      eyebrow: Our story
+      h2: Story of RISE
+      body:
+        - >-
+          Pastor Aaron and Erica Grijalva moved to San Antonio, TX to start a brand new church in April of 2017. Since
+          they relocated their family it has been marked by the grace of God, from moments where God coordinated divine
+          connections to watching their launch team grow organically as people from all over the city came together.
+        - >-
+          With the help of our Family of Churches and a committed group of local families, RISE Church launched on
+          September 30, 2018 at Pedrotti's Ranch. This is only the beginning to what God is going to do, and we believe
+          that the best is yet to come!
+      side:
+        eyebrow: Our name
+        h2: "Why “RISE”?"
+        body: >-
+          In Isaiah 60, the Bible tells us that we are God's chosen people. It also tells us that as time goes on the
+          world will become darker and darker. Our response is not to picket, scream, or argue Jesus into the darkness.
+          He calls us to RISE up with the love of Jesus. As we RISE, the light that is in us will drive out the darkness.
+        quote: "“Rise up and shine, for your light has come. The shining-greatness of the Lord has risen upon you.”"
+        cite: Isaiah 60:1 (NLV)
+
+  - faq:
+      id: beliefs
+      tone: ink2
+      eyebrow: What we believe
+      h2: Our Beliefs
+      lead: Our statement of faith, in full. Open any belief to read it with its scriptures.
+      items:
+        - q: The Bible
+          a: >-
+            The Holy Bible, and only the Bible, is the authoritative Word of God. It alone is the final authority in
+            determining all doctrinal truths. In its original writing, it is inspired, infallible and inerrant.
+          ref: "2 Timothy 3:16, 2 Peter 1:20-21, Proverbs 30:5, Romans 16:25-26"
+        - q: Trinity
+          a: >-
+            There is one God, eternally existent in three persons: Father, Son, and Holy Spirit. These three are
+            co-equal and co-eternal.
+          ref: "1 John 5:7, Genesis 1:26, Matthew 3:16-17; 28:19, Luke 1:35, Isaiah 9:6, Hebrews 3:7-11"
+        - q: Jesus Christ
+          a: >-
+            Jesus Christ is God the Son, the second person of the Trinity. On earth, Jesus was 100% God and 100% man in
+            100% unity. He is the only man ever to have lived a sinless life. Jesus Christ was conceived by God the
+            Father, through the Holy Spirit in the virgin Mary's womb, performed miracles, died on the cross for mankind
+            and thus, atoned for our sins through the shedding of His blood. He rose from the dead on the third day
+            according to the Scriptures, ascended to the right hand of the Father, intercedes for the Saints, and will
+            return again, in power and glory.
+          ref: "John 1:1,14; 20:28, Matthew 1:18-25, Luke 1:27-35, Isaiah 7:14; 9:6, 1 Timothy 2:5; 3:16, Philippians 2:5-6, Acts 1:9-11, 1 Thessalonians 4:15-17, Revelation 1:7"
+        - q: Salvation
+          a: >-
+            We are saved by grace through faith in Jesus Christ; His death, burial and resurrection. Salvation is a gift
+            from God, not a result of our good works or of any human efforts.
+          ref: "Ephesians 2:8-9, Galatians 2:16, 3:8, Titus 3:5, Romans 10:9-10, Acts 16:31, Hebrews 9:22"
+        - q: Holy Spirit
+          a: >-
+            The Holy Spirit is the third person of the Trinity. The Holy Spirit is God, the Lord and giver of life, who
+            was active in the Old Testament and is present in the world to make people aware of their need for Jesus
+            Christ. He empowers the saints for service and witness, cleanses man from the old nature, and conforms us to
+            the image of Christ. The Holy Spirit is manifested through a variety of spiritual gifts to build and
+            sanctify the church, demonstrate the validity of the resurrection, and confirm the power of the Gospel. All
+            believers are biblically encouraged to earnestly desire the manifestation of the gifts in their lives.
+          ref: "Joel 2:28-29, Matthew 3:11, Mark 16:17, Acts 1:5; 2:1-4, 17, 38-39, Romans 12:4-8, 1 Corinthians 12:1-31; 14:1-40, 1 Peter 4:10"
+        - q: Christian Living
+          a: >-
+            A person who has experienced salvation is “born again” and is united with Christ in His death and
+            resurrection, having crucified the old sinful self by appropriating Christ's death on the cross, and having
+            been delivered from bondage to sin. At the moment of salvation, the believer stands in a right relationship
+            with God, and is adopted as a member of God's family. As a result of salvation, the new believer has been
+            spiritually transformed and begins walking in the Light of Truth as a child of God, and, by the power of the
+            Spirit within every believer, grows in freedom from sin and obedience to the Lord, being guided by the Holy
+            Scriptures with a desire to practice righteousness. As an example of practiced righteous Christian living,
+            the Scriptures teach that the marriage covenant is reserved only for one biological man with one biological
+            woman, and limit the expression of human sexuality exclusively to such a marital relationship. We believe in
+            the sanctity of life that begins at the moment of conception. Moreover, believers living in righteousness
+            have a special love for one another as God's love is perfected in every believer, who increasingly bear the
+            fruit of the Spirit including love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and
+            self-control, and demonstrates faith through good works.
+          ref: "John 3:1-8, 1 Corinthians 6:1-11, 19-20; 13:1-13, 2 Corinthians 7:1, 1 John 1:7, 1 Peter 1:14-16, Galatians 2:20; 5:22-23, Romans 6:11-14; 12:2, Matthew 19:4-6, Jeremiah 1:5, Psalm 127:3-4"
+        - q: Church
+          a: >-
+            The Church is the Body of Christ, the habitation of God through the Spirit, with divine appointments for the
+            fulfillment of Jesus' Great Commission. Every person who is born of the Spirit is an integral part of the
+            Church as a member of the body of believers.
+          ref: "Ephesians 1:22, 2:19-22, Hebrews 12:23, John 17:11, 20-23"
+
+  - split:
+      id: pastor
+      eyebrow: Meet our pastor
+      h2: Senior Pastor Aaron Grijalva
+      photo: rise-grijalva-family.jpg
+      caption: Aaron and Erica Grijalva and their five boys
+      body:
+        - >-
+          His energetic and practical preaching style makes him relatable and an effective communicator of God's Word.
+          Pastor Aaron and his wife, Erica, built a church revolving around Spiritual Family and have been reaching people
+          and building lives in San Antonio since 2018.
+        - >-
+          Aaron Grijalva has been preaching since his late teens and has been in pastoral ministry for the last 20 years.
+          He served as an associate youth pastor at Jubilee Christian Center in San Jose, California, where he ministered
+          to over 600 students weekly. In 2012, Aaron and his family served at an executive leadership level at one of
+          America's fastest-growing churches for seven years.
+        - >-
+          A native of San Jose, Aaron studied International Relations at San Jose State University and completed a
+          two-year Biblical Studies certification at Jubilee Bible College. He and Erica have been married since 2007 and
+          are the proud parents of five boys: twins Riley and Kellen, Titus, Judah, and Winston.
+
+  - cards:
+      tone: ink2
+      cols: 2
+      items:
+        - title: Bringing kids?
+          text: "We have a high value for kids! [RISE Kids](/risekids) runs during every service, 6 weeks old through 5th grade."
+          links:
+            - {text: What to expect on Sunday, href: /planyourvisit}
+        - title: Already part of RISE?
+          text: "[Find your place to serve](/next-steps) or see [where we serve](/missions)."
+
+closing:
+  title: Meet the RISE family
+  line: "Sundays at 8a, 9:30a & 11:15a at Pedrotti's Ranch, Helotes. We can't wait to see you!"
+  buttons:
+    - {primary: Plan your visit, href: /planyourvisit}
+    - {ghost: Get directions, href: maps}
+  photo: rise-next-steps-class.jpg

@@ -1,0 +1,31 @@
+{
+  "title": "WITNESS",
+  "tagline": "Christmas from where they stood",
+  "blurb": "Christmas through the eyes of the people who were there.",
+  "dates": "Sundays, November 29 to December 20, plus Christmas Eve on December 24",
+  "short_dates": "Sundays, Nov 29 to Dec 20",
+  "url": "/witness",
+  "cta_label": "See the series",
+  "cta_url": "/witness",
+  "watch_label": "Christmas Eve times",
+  "watch_url": "/witness#christmas-eve",
+  "image": "https://images.squarespace-cdn.com/content/586c2259579fb3ccd8b5cd4a/a6796a0b-2a48-402f-b88d-99716bfa6c64/witness-series-graphic-1920x1080.jpg",
+  "image_alt": "WITNESS: Christmas from where they stood. Advent series artwork.",
+  "start": "2026-11-28",
+  "eyebrow": "Advent series",
+  "eyebrow_before_start": "New series",
+  "theme": {
+    "bg": "#0e1114",
+    "ink": "#efe9de",
+    "word": "#2a2616",
+    "accent": "#f3d27a",
+    "accentOn": "#0e1114"
+  },
+  "fallback": {
+    "eyebrow": "Messages",
+    "title": "Past messages",
+    "text": "Catch up on Sunday messages and past series on YouTube or in your podcast app.",
+    "url": "/past-message-series",
+    "cta_label": "Watch past series"
+  }
+}

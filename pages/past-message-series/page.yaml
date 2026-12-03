@@ -1,0 +1,30 @@
+# /past-message-series (Watch), page system phase 3 (2026-11-26).
+# Build:   python -I pages/build_spec.py past-message-series
+#          (new uploads from the YouTube feed: python -I pages/build_page.py past-message-series --sermons refreshes
+#           sermons.json first; the sermons component reads that file)
+# Lint:    python -I qa/lint_page.py past-message-series
+# Copy:    the live page's copy. Eyebrow "Past messages" (the old nav label; the audit notes RISE says messages, not
+#          sermons). The sermons component renders the latest message, the searchable list and the Past series grid
+#          from pages/past-message-series/sermons.json and series-playlists.json (build_page.watch_blocks).
+# Closing: Sunday page: See you Sunday + the site-default lobby hug.
+
+slug: past-message-series
+title: Watch
+topic: sunday
+
+sections:
+  - hero.text:
+      tone: ink2                     # the sermon list sits on ink: its cards and search field are ink-2
+      eyebrow: Past messages
+      h1: Watch
+      lead: The latest message, every series, and the podcast.
+
+  - sermons: {}
+
+closing:
+  title: See you Sunday
+  line: "Sundays at 8a, 9:30a & 11:15a at Pedrotti's Ranch, Helotes. We can't wait to see you!"
+  buttons:
+    - {primary: Plan your visit, href: /planyourvisit}
+    - {ghost: Get directions, href: maps}
+  photo: rise-lobby-hug.jpg

@@ -1,0 +1,72 @@
+# /youth, page system phase 3 (2026-11-26). Replaces build_page.youth_main() + youth/additions.html.
+# Build:   python -I pages/build_spec.py youth
+# Lint:    python -I qa/lint_page.py youth
+# Copy:    the live page's copy, with the language audit's youth fixes (ops/website-strategy/2026-11-25-language-audit.md):
+#          intro and parents lead restored from the old /youth page, "Our service includes games, a message, and small
+#          groups.", the pick-up answer without the supervision promise, "Parent resources", no "we'll be looking for you".
+# Closing: youth's own (Sunday nights), rise-youth.jpg (moved here from the Sunday nights block).
+
+slug: youth
+title: RISE Youth
+topic: youth
+
+sections:
+  - hero.text:
+      h1: RISE Youth
+      lead: >-
+        Reaching Students. Building Lives. A welcoming space for students in 6th to 12th grade to discover the real
+        Jesus and take meaningful steps in their faith.
+      buttons:
+        - {primary: Plan your first Sunday night, href: "https://risechurchtx2018.churchcenter.com/people/forms/746789"}
+        - {ghost: Follow @riseyouthtx, href: "https://www.instagram.com/riseyouthtx/", icon: instagram}
+
+  - facts:
+      tone: ink2
+      items:
+        - label: Sunday nights
+          value: Service 5p
+          rows: [[Check-in, 4:30p], [Service, 5p], [Service ends, 6:30p], [Parent pick-up, 6:30p-7p]]
+        - label: Location
+          value: Pedrotti's Ranch, Lone Oak Building
+          style: place
+          line: 13715 FM 1560 N, Helotes, TX 78023. Students in 6th to 12th grade.
+          link: {text: Get directions, href: maps}
+
+  - steps:
+      h2: What a night looks like
+      items:
+        - {title: Meet the team, text: Find the New Student Team at the red tent by the front entrance. We will connect your student with one of our trained volunteers.}
+        - {title: Make friends, text: That same leader introduces them to students their age and hangs out with them during service.}
+        - {title: "Games, a message, small groups", text: "Our service includes games, a message, and small groups."}
+        - {title: Hang out after, text: Students stick around to connect after service. Parent pick-up is 6:30p-7p.}
+
+  - band:
+      tone: navy
+      eyebrow: For parents
+      h2: Parent resources
+      body: Our goal as a youth ministry is to partner with you in helping your students become more like Jesus!
+      bullets:
+        - "**First time?** Fill out the [new student connection card](https://risechurchtx2018.churchcenter.com/people/forms/746789)."
+        - "**Questions:** email [youth@risechurchtx.com](mailto:youth@risechurchtx.com?subject=Rise%20Youth)."
+        - "**This week:** follow [@riseyouthtx](https://www.instagram.com/riseyouthtx/) on Instagram."
+        - "**Want weekly essential text-updates directly from a youth leader?** Text Youth to [210-985-9854](sms:2109859854)."
+
+  - faq:
+      h2: First night questions
+      items:
+        - {q: "Where is it?", a: "Pedrotti's Ranch, in the Lone Oak Building."}
+        - {q: "Where do I park?", a: Our parking team will guide you to a spot directly in front of the entrance.}
+        - {q: "Can I just drop off my student?", a: "Yes. You're also welcome to come up and meet the team before your student heads into service."}
+        - {q: "Where do we find the team the first time?", a: The New Student Team is at the red tent by the front entrance. Have your student walk through the walkway and a team member will get them connected.}
+        - {q: "What grades is RISE Youth for?", a: 6th through 12th grade.}
+        - {q: "What happens the first night?", a: Drop off at the New Student table. A volunteer introduces your student to students their age and hangs out with them during service.}
+        - {q: "When do I pick up?", a: "Service ends at 6:30p. Parent pick-up is 6:30p-7p."}
+
+closing:
+  title: See you Sunday night
+  line: "Check-in 4:30p, service 5p at Pedrotti's Ranch, Lone Oak Building. We can't wait to see you!"
+  buttons:
+    - {primary: Plan your first Sunday night, href: "https://risechurchtx2018.churchcenter.com/people/forms/746789"}
+    - {ghost: Get directions, href: maps}
+  photo: rise-youth.jpg
+  visit_label: Sundays

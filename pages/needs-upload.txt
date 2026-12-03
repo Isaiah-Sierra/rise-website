@@ -1,0 +1,5 @@
+# Images the inner pages need that are not in assets/urls.json yet.
+# Upload each file from assets/pending/ to Squarespace Custom Files, add "<name>": "<url>" under "out" in
+# assets/urls.json, then rebuild: python pages/build_page.py
+# Until then inject.html carries the token {{rise-asset:<name>}} where the URL goes.
+# name | original | pages

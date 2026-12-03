@@ -1,0 +1,14 @@
+<!-- rise-native new: built by hand, source ops/website-strategy/squarespace/pages/new/inject.html (round 3, O11).
+/new is a NATIVE 7.1 page (sections converted from 7.0). Its banner section is set to an image background, but the 7.0
+image did not survive the 7.1 conversion (backgroundImageId null), so the page opened on a plain dark block. This puts the
+hosted New Family Dinner photo (assets/urls.json rise-new-family-dinner.jpg) behind the banner and capitalises the
+"register" button. To do it natively instead: Edit page > banner section > Background > upload the photo; edit the button
+text; then delete this injection. -->
+<style>
+section[data-section-id="6b06641c8e6eb86fbbc92b2b"] { min-height: clamp(320px, 58vh, 560px); display: flex; align-items: flex-end; }
+section[data-section-id="6b06641c8e6eb86fbbc92b2b"] .section-background {
+  background: linear-gradient(180deg, rgba(14,17,20,.25) 0%, rgba(14,17,20,.55) 55%, rgba(14,17,20,.95) 100%), url("https://static1.squarespace.com/static/586c2259579fb3ccd8b5cd4a/t/6b06742bb2834d1b432357ba/1795585067696/rise-new-family-dinner.jpg") center 45% / cover no-repeat !important; }
+section[data-section-id="6b06641c8e6eb86fbbc92b2b"] .content-wrapper { position: relative; z-index: 1; padding-bottom: clamp(24px, 5vh, 56px) !important; }
+section[data-section-id="6b06641c8e6eb86fbbc92b2b"] h1, section[data-section-id="6b06641c8e6eb86fbbc92b2b"] h2 { text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+section[data-section-id="6b06641c8e6eb86fbbc92b2e"] a.sqs-block-button-element { text-transform: capitalize !important; }
+</style>
