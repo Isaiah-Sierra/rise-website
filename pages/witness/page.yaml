@@ -95,12 +95,14 @@ sections:
         Hey! Join me for Christmas Eve at RISE Church on Thursday, Dec 24. Services are at 3p, 4:15p & 5:30p at
         Pedrotti's Ranch in Helotes. It won't be the same without you! https://www.risechurchtx.com/witness
 
-  - band:
+  - messages:
       id: watch
       tone: ink2
       eyebrow: Watch
       h2: Watch the series
-      body: Missed a Sunday? Every WITNESS message will be here after it airs.
+      lead: Missed a Sunday? Every WITNESS message will be here after it airs.
+      series: Witness
+      empty: The first message will be here after it airs.
       buttons:
         - {primary: All sermons, href: /past-message-series}
 

@@ -770,11 +770,50 @@ def sermons(ctx: Ctx, d: dict, where: str, tone: str) -> str:
     return section(ctx, tone, build_page.watch_blocks(), "sermons", sid=d.get("id", ""))
 
 
+def series_key(name: str) -> str:
+    """Normalise a series name so the page's `series:` input matches sermons.json ("WITNESS" == "Witness Series")."""
+    return re.sub(r"\s+series$", "", re.sub(r"\s+", " ", (name or "").strip().lower()))
+
+
+def messages(ctx: Ctx, d: dict, where: str, tone: str) -> str:
+    """A series page's message list: every sermon in pages/past-message-series/sermons.json whose `series` matches
+    `series` (the YouTube title's "| <Series> Series" tail), oldest first, as YouTube thumbnail cards. Data-driven, so
+    the weekly sermon routine only refreshes sermons.json and rebuilds; no page.yaml edit per week. With no messages
+    yet it shows `empty` (required, so the section never renders blank)."""
+    need(d, ["h2", "series", "empty"], where, ["eyebrow", "lead", "buttons"])
+    import json as _json
+    from pathlib import Path as _P
+    data = _json.loads((_P(__file__).resolve().parent / "past-message-series" / "sermons.json").read_text(encoding="utf-8"))
+    want = series_key(d["series"])
+    rows = sorted((s for s in data["sermons"] if series_key(s.get("series")) == want), key=lambda s: s["date"])
+    on_light = bool(ctx.theme["tones"][tone].get("light"))
+    head = f'<div class="ps-head">{h2(ctx, d, where)}' + paras(ctx, d.get("lead"), where + ".lead") + "</div>"
+    if not rows:
+        body = paras(ctx, d["empty"], where + ".empty")
+    else:
+        from datetime import date as _date
+        cards_ = []
+        for s in rows:
+            y, m, dd = map(int, s["date"].split("-"))
+            when = f'{_date(y, m, dd).strftime("%b")} {dd}'
+            vid = esc(s["youtubeId"])
+            cards_.append(
+                f'<a class="ps-card ps-card-link" href="https://www.youtube.com/watch?v={vid}" {NEW_TAB}>'
+                f'<div style="position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;margin:-4px 0 14px">'
+                f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" decoding="async" '
+                f'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>'
+                f'<p class="ps-card-eyebrow">{esc(when)}</p><h3 class="ps-card-t">{esc(s["title"])}</h3>'
+                f'<p class="ps-card-meta">Watch on YouTube</p>{EXT}</a>')
+        body = f'<div class="ps-cards ps-c3" data-ps-messages="{esc(want)}">{"".join(cards_)}</div>'
+    ctx.notes.append(f"{where}: {len(rows)} message(s) for series {d['series']!r}")
+    return section(ctx, tone, head + body + ctx.buttons(d.get("buttons"), where, on_light=on_light), "messages", sid=d.get("id", ""))
+
+
 COMPONENTS = {
     "hero.plate": hero_plate, "hero.keyart": hero_keyart, "hero.text": hero_text, "hero.photo": hero_photo,
     "ticket": ticket, "feature": feature, "facts": facts, "list": list_, "steps": steps, "cards": cards, "band": band,
     "split": lambda c, d, w, t: split(c, d, w, t), "split.portrait": lambda c, d, w, t: split(c, d, w, t, portrait=True),
-    "gallery": gallery, "faq": faq, "invite": invite, "sermons": sermons, "html": html_block,
+    "gallery": gallery, "faq": faq, "invite": invite, "sermons": sermons, "messages": messages, "html": html_block,
 }
 HEROES = {"hero.plate", "hero.keyart", "hero.text", "hero.photo"}
 

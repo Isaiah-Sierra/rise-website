@@ -219,8 +219,9 @@ def refresh_sermons() -> list:
             series = re.sub(r"\s+Series$", "", tail.strip()) or None
         pub = datetime.fromisoformat(e.findtext("a:published", namespaces=ns)).astimezone(timezone(timedelta(hours=-6)))  # Central standard time; no tzdata on Windows Python
         desc = (e.findtext("media:group/media:description", namespaces=ns) or "").strip().split("\n")[0]
+        # dated to the Sunday it was preached (uploads land Monday to Wednesday), not the upload day
         by_id[vid] = {"youtubeId": vid, "title": title.strip(), "series": series, "speaker": None,
-                      "date": pub.date().isoformat(), "summary": desc[:300], "source": "youtube-feed"}
+                      "date": (pub.date() - timedelta(days=(pub.weekday() + 1) % 7)).isoformat(), "summary": desc[:300], "source": "youtube-feed"}
         added += 1
     for s in by_id.values():  # house style: no em dashes in anything published
         for k, v in s.items():

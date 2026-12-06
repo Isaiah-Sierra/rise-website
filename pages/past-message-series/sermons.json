@@ -1,7 +1,16 @@
 {
  "feed": "https://www.youtube.com/feeds/videos.xml?playlist_id=PLjEbXFBA4PNtpo3SPGiX4iNFGtvNuzzo9",
- "count": 146,
+ "count": 147,
  "sermons": [
+  {
+   "youtubeId": "g6P_kSnlhGs",
+   "title": "What Do You Do When God Interrupts Your Plans?",
+   "series": "Witness",
+   "speaker": null,
+   "date": "2026-11-29",
+   "summary": "When life takes an unexpected turn, our response reveals what we truly trust. Looking at Joseph’s story in Matthew 1, we explore how to navigate sudden disruptions by choosing mercy over shame, pausing to listen for God's direction, and stepping forward in immediate obedience. Discover how God can u",
+   "source": "youtube-channel-page"
+  },
   {
    "youtubeId": "mVZ8Pqk5_VY",
    "title": "What Does It Mean to Give God \"Over and Above\"?",
