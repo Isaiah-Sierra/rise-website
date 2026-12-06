@@ -703,9 +703,15 @@ def cards(ctx: Ctx, d: dict, where: str, tone: str) -> str:
     out = []
     for k, it in enumerate(items):
         w = f"{where}.items[{k}]"
-        bad = set(it) - {"eyebrow", "title", "meta", "text", "links", "more", "photo", "href", "id", "alt"}
+        bad = set(it) - {"eyebrow", "title", "meta", "text", "links", "more", "photo", "href", "id", "alt", "sermon"}
         if bad or not it.get("title"):
-            raise SpecError(f"{w}: give title (optional eyebrow, meta, text, links, more, photo, href, id); unknown {sorted(bad)}")
+            raise SpecError(f"{w}: give title (optional eyebrow, meta, text, links, more, photo, href, id, sermon); unknown {sorted(bad)}")
+        if it.get("sermon"):  # a series week card: "sermon: YYYY-MM-DD" links the message preached that Sunday, once it exists
+            hit = [x for x in sermons_data() if x["date"] == str(it["sermon"])]
+            if hit:
+                it = dict(it, links=[{"text": "Watch the message", "href": f"https://www.youtube.com/watch?v={hit[0]['youtubeId']}"}]
+                          + list(it.get("links") or []))
+            ctx.notes.append(f"{w}.sermon {it['sermon']}: " + (hit[0]["youtubeId"] if hit else "no message yet"))
         photo = f'<div class="ps-photo ps-landscape">{ctx.img(it["photo"], "landscape", w + ".photo", alt=it.get("alt"))}</div>' if it.get("photo") else ""
         inner = (photo + (f'<p class="ps-card-eyebrow">{ctx.text(it["eyebrow"], w)}</p>' if it.get("eyebrow") else "")
                  + f'<h3 class="ps-card-t">{ctx.text(it["title"], w + ".title")}</h3>'
@@ -770,6 +776,13 @@ def sermons(ctx: Ctx, d: dict, where: str, tone: str) -> str:
     return section(ctx, tone, build_page.watch_blocks(), "sermons", sid=d.get("id", ""))
 
 
+def sermons_data() -> list:
+    """pages/past-message-series/sermons.json, the one sermon list every page reads (Watch, series pages, week cards)."""
+    import json as _json
+    from pathlib import Path as _P
+    return _json.loads((_P(__file__).resolve().parent / "past-message-series" / "sermons.json").read_text(encoding="utf-8"))["sermons"]
+
+
 def series_key(name: str) -> str:
     """Normalise a series name so the page's `series:` input matches sermons.json ("WITNESS" == "Witness Series")."""
     return re.sub(r"\s+series$", "", re.sub(r"\s+", " ", (name or "").strip().lower()))
@@ -781,11 +794,8 @@ def messages(ctx: Ctx, d: dict, where: str, tone: str) -> str:
     the weekly sermon routine only refreshes sermons.json and rebuilds; no page.yaml edit per week. With no messages
     yet it shows `empty` (required, so the section never renders blank)."""
     need(d, ["h2", "series", "empty"], where, ["eyebrow", "lead", "buttons"])
-    import json as _json
-    from pathlib import Path as _P
-    data = _json.loads((_P(__file__).resolve().parent / "past-message-series" / "sermons.json").read_text(encoding="utf-8"))
     want = series_key(d["series"])
-    rows = sorted((s for s in data["sermons"] if series_key(s.get("series")) == want), key=lambda s: s["date"])
+    rows = sorted((s for s in sermons_data() if series_key(s.get("series")) == want), key=lambda s: s["date"])
     on_light = bool(ctx.theme["tones"][tone].get("light"))
     head = f'<div class="ps-head">{h2(ctx, d, where)}' + paras(ctx, d.get("lead"), where + ".lead") + "</div>"
     if not rows:

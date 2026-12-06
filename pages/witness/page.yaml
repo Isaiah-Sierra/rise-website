@@ -55,20 +55,24 @@ sections:
       items:
         - eyebrow: "WEEK 1 · NOV 29 · MATTHEW 1:18-25"
           title: Joseph
+          sermon: "2026-11-29"
           meta: Christmas Interrupted
           text: What do you do when your plans get interrupted?
         - eyebrow: "WEEK 2 · DEC 6 · LUKE 1:28-38"
           title: Mary
+          sermon: "2026-12-06"
           meta: Let It Be
           text: What do you do when God asks for everything?
           links:
             - {text: FORWARD Offering Sunday, href: /forward}
         - eyebrow: "WEEK 3 · DEC 13 · LUKE 2:8-20"
           title: The Shepherds
+          sermon: "2026-12-13"
           meta: Night Shift
           text: What do you do when God shows up in your ordinary?
         - eyebrow: "WEEK 4 · DEC 20 · MATTHEW 2:1-12"
           title: Herod
+          sermon: "2026-12-20"
           meta: No Room on the Throne
           text: What do you do when Jesus threatens your throne?
 

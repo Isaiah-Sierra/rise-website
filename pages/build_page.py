@@ -196,6 +196,28 @@ PAGE_SIZE_PHONE = 6   # on phones (under 640px)
 CHIPS = 8
 
 
+def preached_date(title: str, day) -> str:
+    """The date a message was preached, from the day it went up on YouTube (uploads land Monday to Wednesday, and
+    some go up a week late): the Sunday on or before it, except a Christmas Eve message, which is December 24."""
+    from datetime import date, timedelta
+    d = day if isinstance(day, date) else date.fromisoformat(str(day)[:10])
+    if "christmas eve" in (title or "").lower():
+        return date(d.year if d.month == 12 else d.year - 1, 12, 24).isoformat()
+    return (d - timedelta(days=(d.weekday() + 1) % 7)).isoformat()
+
+
+def redate_sermons(sermons: list) -> int:
+    """Date every entry to the day preached (idempotent; the upload day is kept once in "uploaded")."""
+    n = 0
+    for s in sermons:
+        want = preached_date(s.get("title", ""), s.get("uploaded") or s["date"])
+        if s["date"] != want:
+            s.setdefault("uploaded", s["date"])
+            s["date"] = want
+            n += 1
+    return n
+
+
 def refresh_sermons() -> list:
     """Add the YouTube playlist feed's uploads (newest ~15) to the frozen past-message-series/sermons.json, dedupe by
     YouTube id (an entry already in sermons.json wins, so hand edits there stick), newest first, and rewrite it."""
@@ -219,14 +241,15 @@ def refresh_sermons() -> list:
             series = re.sub(r"\s+Series$", "", tail.strip()) or None
         pub = datetime.fromisoformat(e.findtext("a:published", namespaces=ns)).astimezone(timezone(timedelta(hours=-6)))  # Central standard time; no tzdata on Windows Python
         desc = (e.findtext("media:group/media:description", namespaces=ns) or "").strip().split("\n")[0]
-        # dated to the Sunday it was preached (uploads land Monday to Wednesday), not the upload day
+        # dated to the day it was preached (preached_date), not the upload day
         by_id[vid] = {"youtubeId": vid, "title": title.strip(), "series": series, "speaker": None,
-                      "date": (pub.date() - timedelta(days=(pub.weekday() + 1) % 7)).isoformat(), "summary": desc[:300], "source": "youtube-feed"}
+                      "date": preached_date(title, pub.date()), "uploaded": pub.date().isoformat(), "summary": desc[:300], "source": "youtube-feed"}
         added += 1
     for s in by_id.values():  # house style: no em dashes in anything published
         for k, v in s.items():
             if isinstance(v, str):
                 s[k] = re.sub(r"\s*\u2014\s*", ", ", v)
+    redate_sermons(list(by_id.values()))
     sermons = sorted(by_id.values(), key=lambda s: (s["date"], s["youtubeId"]), reverse=True)
     SERMONS_JSON.parent.mkdir(parents=True, exist_ok=True)
     SERMONS_JSON.write_text(json.dumps({"feed": FEED, "count": len(sermons), "sermons": sermons}, ensure_ascii=False, indent=1),
