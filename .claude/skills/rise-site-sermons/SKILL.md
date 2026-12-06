@@ -28,8 +28,11 @@ The Watch page (`/past-message-series`, a code page) lists every message as card
 `pages/past-message-series/sermons.json`. A new Sunday message appears in the player
 right away but **not** in the card list until someone refreshes and republishes.
 
-Cadence: weekly, owned by the creative director, after the message is in the YouTube playlist with
-its final title. TODO: which weekday.
+Series pages work the same way: a page-system page with a `messages:` section (`series: Witness`) lists
+every sermons.json entry for that series, so `/witness` also needs the rebuild and republish.
+
+Cadence: the site admin's machine runs this automatically (Mon-Fri, after the upload lands) and publishes both
+pages. Do these steps by hand only when that run reports a failure, or for a sermon it skipped.
 
 ## Inputs
 
@@ -42,7 +45,8 @@ its final title. TODO: which weekday.
 
 1. `git pull` this repo so you start from the latest version.
 2. Run:
-   `python pages/build_page.py past-message-series --sermons`
+   `python pages/build_page.py past-message-series --sermons`, then
+   `python -I pages/build_spec.py <series page folder>` for the series page (for example `witness`)
    It merges the playlist feed (newest ~15 uploads) with
    `apps/rise-site/content/sermons/*.json` (curated entries win), dedupes by YouTube
    id, newest first, replaces em dashes, and writes `sermons.json` and `inject.html`.
